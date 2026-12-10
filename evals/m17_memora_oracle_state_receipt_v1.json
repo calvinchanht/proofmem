@@ -1,0 +1,97 @@
+{
+  "version": "m17-memora-oracle-state-receipt-v1",
+  "benchmark": "Memora oracle-transition lifecycle state",
+  "source": {
+    "repository": "private-canonical-source",
+    "commit": "d1289b3b70b981d97b35fbc2aca212ae35811b30",
+    "tree": "ee6d2ed5277cc1da3b442b0f2a0c91a5cd82aa82",
+    "benchmark_script": "scripts/benchmark_memora_oracle_state.py",
+    "benchmark_script_sha256": "c423b8a09f0f7691452b4adef38d736bb186619004104bf7d0a35f5bcdc03559"
+  },
+  "dataset": {
+    "repository": "geniesinc/Memora",
+    "commit": "a6493188efc836d6511ed5e4163fe3ba87da30ff",
+    "tree": "2190343c1b7b34911af1067b6f2e3cddd81477f6",
+    "license": "Apache-2.0"
+  },
+  "scope": {
+    "included_tasks": [
+      "remembering",
+      "recommending"
+    ],
+    "excluded_task": "reasoning",
+    "reasoning_exclusion": "reader arithmetic/aggregation is outside memory-state correctness",
+    "llm_extraction": false,
+    "llm_reader": false,
+    "llm_judge": false,
+    "oracle_annotations": true,
+    "excluded_state_classes": [
+      "food_expenses",
+      "step_tracker",
+      "goals"
+    ]
+  },
+  "ingestion": {
+    "persona_period_runs": 30,
+    "source_sessions": 27614,
+    "memory_sessions": 10591,
+    "commits": 10692,
+    "synthetic_preconditions": 0,
+    "expiry_forgets": 101,
+    "active_records": 2039,
+    "inactive_records_hidden": true
+  },
+  "metrics": {
+    "questions": 400,
+    "current_targets": 3360,
+    "stale_targets": 2981,
+    "current_leaf_recall": 1.0,
+    "stale_leaf_leakage": 0.0,
+    "append_only_stale_leaf_leakage": 0.9986581683998658,
+    "clean_current_state_rate": 1.0,
+    "inactive_records_hidden_rate": 1.0
+  },
+  "by_task_type": {
+    "remembering": {
+      "questions": 200,
+      "current_targets": 2038,
+      "stale_targets": 1052,
+      "current_leaf_recall": 1.0,
+      "stale_leaf_leakage": 0.0,
+      "append_only_stale_leaf_leakage": 0.9961977186311787,
+      "clean_current_state_rate": 1.0,
+      "inactive_records_hidden_rate": 1.0
+    },
+    "recommending": {
+      "questions": 200,
+      "current_targets": 1322,
+      "stale_targets": 1929,
+      "current_leaf_recall": 1.0,
+      "stale_leaf_leakage": 0.0,
+      "append_only_stale_leaf_leakage": 1.0,
+      "clean_current_state_rate": 1.0,
+      "inactive_records_hidden_rate": 1.0
+    }
+  },
+  "artifacts": {
+    "rows": "evals/m17_memora_oracle_state_rows_v1.jsonl",
+    "rows_sha256": "addb03f98f34054690839d1b005b173285e6561f2ffecf7c533bbb962194ea2f",
+    "summary": "evals/m17_memora_oracle_state_summary_v1.json",
+    "summary_sha256": "a4669fa99b1af85f96c491932abae7dc4824de742c40644da89055d5fee34f2e"
+  },
+  "self_review": {
+    "earlier_harness_commit": "7ad8f7eaceee7435b825c7fb073a92134f556471",
+    "earlier_stale_leaf_leakage": 0.02079838980207984,
+    "earlier_clean_current_state_rate": 0.8925,
+    "correction_commit": "d1289b3b70b981d97b35fbc2aca212ae35811b30",
+    "correction": "Content evidence targets are now typed by entity and field so identical scalar values in unrelated documents cannot be miscounted as stale-memory leakage. OTA lifecycle semantics were unchanged; the evaluator became more precise."
+  },
+  "caveats": [
+    "This is an oracle-transition lifecycle-state benchmark, not Memora FAMA and not an end-to-end QA score.",
+    "Memora's released operation annotations provide the intended add/update/delete transitions. The run therefore does not measure memory-trigger precision, extraction quality, automatic write selection, retrieval ranking, answer generation, or LLM judging.",
+    "Every durable OTA mutation is still executed through production memory.commit_turn candidates; superseded/forgotten observations must become unavailable through the normal context-snippet eligibility path.",
+    "The append-only ablation receives the same oracle snapshots but never deactivates stale state. Its 99.8658% stale-leaf leakage demonstrates the evaluation set contains substantial obsolete-state pressure; it is not a score for an external competitor.",
+    "Reasoning is excluded because Memora's reasoning questions mix memory state with reader arithmetic/aggregation. Food-expense, step-tracker, and goal state are excluded consistently with that task boundary.",
+    "No universal-best claim follows from this result. A fair public comparison still requires pinned OSS competitor runs and/or end-to-end Memora FAMA under the same reader/judge path."
+  ]
+}

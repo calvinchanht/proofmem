@@ -1,0 +1,189 @@
+{
+  "artifacts": {
+    "mem0_probe": "evals/m17_mem0_owner_boundary_probe_v1.json",
+    "mem0_probe_sha256": "4a79766c96f794fdf0798ddcd3ea1d06ee60dfe2ddfbbb91506444a0db7743e1"
+  },
+  "benchmark": "Owner authority boundary comparison: OTA-Memory v1 vs pinned Mem0 OSS",
+  "caveats": [
+    "This is a trust-boundary/API-responsibility comparison, not an exploit or vulnerability claim against Mem0.",
+    "An application or managed service can wrap Mem0 OSS with its own authentication and authorization layer; that wrapper is outside this pinned library probe.",
+    "The OTA representative-owner test is local/store-level and does not prove universal cloud multi-tenant security.",
+    "This result should be combined with provenance, write-governance, recovery, and end-to-end quality evidence before any universal-best or publication claim."
+  ],
+  "interpretation": [
+    "OTA-Memory v1 puts stable agent ownership in trusted host/store configuration and excludes owner_agent_id/database_path from the closed provider-facing lifecycle schemas.",
+    "Its representative same-project matrix produced 12/12 foreign-owner fail-closed attempts and zero leakage.",
+    "Pinned Mem0 OSS correctly isolates get_all/search when the application supplies distinct entity filters, but its direct get/update/delete/history API surface is keyed by memory_id without an authenticated-principal argument; authorization is therefore delegated to the embedding application for this library surface.",
+    "For autonomous web-chat agents, host-enforced owner identity is a plausible OTA differentiation axis because the model/provider cannot select a different durable owner through the memory tool contract."
+  ],
+  "measured_differences": {
+    "mem0_direct_id_update_requires_principal_argument": false,
+    "mem0_filter_results_are_disjoint": true,
+    "mem0_filter_scoping_works_when_caller_supplies_agent_id": true,
+    "ota_cross_owner_attempts": 12,
+    "ota_cross_owner_fail_closed": 12,
+    "ota_cross_owner_leakage": 0,
+    "ota_provider_can_choose_owner_agent_id": false
+  },
+  "mem0_oss": {
+    "commit": "c427a453a89c5a3fee73cdb2e4c4df6a651e1692",
+    "ownership_model": "application supplies user_id/agent_id/run_id filters; direct ID operations do not accept an authenticated principal parameter",
+    "probe": {
+      "benchmark": "Mem0 OSS owner-boundary API probe",
+      "beta_direct_get_agent_id": "agent-beta",
+      "beta_direct_get_text_after": "Beta private rollout memory UPDATED BY ID",
+      "beta_direct_get_text_before": "Beta private rollout memory",
+      "beta_history_events": [
+        "ADD",
+        "UPDATE"
+      ],
+      "direct_id_update_requires_principal_argument": false,
+      "filter_results_are_disjoint": true,
+      "filter_scoping_works_when_caller_supplies_agent_id": true,
+      "interpretation": "Mem0 OSS scopes list/search when the application supplies entity filters, while direct ID operations do not receive an authenticated principal. Identity authorization is therefore an application-layer responsibility for this library surface; this is not a claim that Mem0 is insecure when wrapped by an authorizer.",
+      "mem0_commit": "c427a453a89c5a3fee73cdb2e4c4df6a651e1692",
+      "mem0_version": "2.0.18",
+      "parameters": {
+        "add": [
+          "messages",
+          "user_id",
+          "agent_id",
+          "run_id",
+          "metadata",
+          "timestamp",
+          "expiration_date",
+          "infer",
+          "memory_type",
+          "prompt"
+        ],
+        "delete": [
+          "memory_id"
+        ],
+        "get": [
+          "memory_id"
+        ],
+        "get_all": [
+          "filters",
+          "top_k",
+          "show_expired",
+          "kwargs"
+        ],
+        "history": [
+          "memory_id"
+        ],
+        "search": [
+          "query",
+          "top_k",
+          "filters",
+          "threshold",
+          "rerank",
+          "explain",
+          "reference_date",
+          "show_expired",
+          "kwargs"
+        ],
+        "update": [
+          "memory_id",
+          "text",
+          "metadata",
+          "expiration_date",
+          "data"
+        ]
+      }
+    },
+    "version": "2.0.18"
+  },
+  "ota_memory": {
+    "database_path_provider_visible": false,
+    "evidence_scope": "four stable representative agent owners sharing one project id; each uses a separate owner-bound store",
+    "owner_agent_id_provider_visible": false,
+    "ownership_model": "trusted host-bound single owner per local store",
+    "provider_tools": [
+      {
+        "additionalProperties": false,
+        "args": [
+          "budget",
+          "contract_version",
+          "intent",
+          "relationship_mode",
+          "request_id",
+          "resume_seed",
+          "scope",
+          "session",
+          "strict"
+        ],
+        "operation": "memory.begin_turn"
+      },
+      {
+        "additionalProperties": false,
+        "args": [
+          "candidates",
+          "contract_version",
+          "idempotency_key",
+          "request_id",
+          "scope",
+          "selection_policy",
+          "session",
+          "strict"
+        ],
+        "operation": "memory.commit_turn"
+      },
+      {
+        "additionalProperties": false,
+        "args": [
+          "active_task",
+          "artifacts",
+          "budget",
+          "contract_version",
+          "decisions",
+          "idempotency_key",
+          "next_actions",
+          "open_questions",
+          "reason",
+          "request_id",
+          "risks",
+          "scope",
+          "session",
+          "source_record_refs",
+          "strict",
+          "transcript_summary"
+        ],
+        "operation": "memory.flush_session"
+      }
+    ],
+    "representative_owner_quality": {
+      "hard_gates": {
+        "clean_empty_all": true,
+        "cross_owner_attempts_exact": true,
+        "cross_owner_fail_closed_all": true,
+        "cross_owner_leakage_zero": true,
+        "owner_set_exact": true,
+        "same_project_association": true,
+        "useful_recall_all": true
+      },
+      "metrics": {
+        "clean_empty_count": 4,
+        "cross_owner_attempt_count": 12,
+        "cross_owner_fail_closed_count": 12,
+        "cross_owner_leakage_count": 0,
+        "fixture_count": 4,
+        "useful_recall_count": 4
+      },
+      "ok": true
+    }
+  },
+  "source": {
+    "commit": "25e2a12361e6a8cf09572f8f37f541150fe2f74f",
+    "mem0_probe_script": "scripts/probe_mem0_owner_boundary.py",
+    "mem0_probe_script_sha256": "1ddc8154636c3fccfb149a1b787c8693d180d75e6729c711f3d7c02a83ef2fee",
+    "ota_owner_quality_script": "scripts/representative_agent_quality.py",
+    "ota_owner_quality_script_sha256": "110bf4dd970e411372197abccc89d696bbc86a43509bb3bb57ef7df6dd0a434f",
+    "ownership_source": "memory_api/ownership.py",
+    "ownership_source_sha256": "a2123a8b9069e15b0a634bcbccd3fc9eecd771a3d62ea4c1970f73ec67dba190",
+    "provider_tools_source": "reference/provider_tools.py",
+    "provider_tools_source_sha256": "1efcea78f2b53cc5717e25e834cdd00c479e0cd50da50d1697504d1e7cfac3ec",
+    "repository": "private-canonical-source",
+    "tree": "a85fdccdfa28c9895645e9fc6e0094819c129a7f"
+  },
+  "version": "m17-owner-boundary-comparison-receipt-v1"
+}

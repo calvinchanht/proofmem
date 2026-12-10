@@ -1,0 +1,150 @@
+{
+  "categories": {
+    "multi-session": {
+      "average_returned_sessions": 5.0,
+      "average_target_sessions": 2.61157,
+      "failures_with_enough_returned_but_wrong_coverage": 33,
+      "failures_with_fewer_returned_than_targets": 10,
+      "n": 121,
+      "partial_failure_question_ids": [
+        "129d1232",
+        "157a136e",
+        "1a8a66a6",
+        "2788b940",
+        "2b8f3739",
+        "2ce6a0f2",
+        "2e6d26dc",
+        "36b9f61e",
+        "3c1045c8",
+        "7024f17c",
+        "80ec1f4f",
+        "88432d0a",
+        "8cf4d046",
+        "92a0aa75",
+        "a08a253f",
+        "a1cc6108",
+        "a4996e51",
+        "a9f6b44c",
+        "b5ef892d",
+        "ba358f49",
+        "bc149d6b",
+        "bf659f65",
+        "c4a1ceb8",
+        "d23cf73b",
+        "d3ab962e",
+        "d682f1a2",
+        "edced276",
+        "gpt4_15e38248",
+        "gpt4_194be4b3",
+        "gpt4_2ba83207",
+        "gpt4_2f8be40d",
+        "gpt4_31ff4165",
+        "gpt4_372c3eed",
+        "gpt4_59c863d7",
+        "gpt4_731e37d7",
+        "gpt4_7fce9456",
+        "gpt4_a56e767c",
+        "gpt4_d12ceb0e"
+      ],
+      "partial_share_of_top5_failures": 0.883721,
+      "recall_all_at_5": 0.644628,
+      "recovered_at_10_question_ids": [
+        "gpt4_59c863d7"
+      ],
+      "top5_failures": 43,
+      "top5_failures_recovered_at_10": 1,
+      "top5_full_evidence": 78,
+      "top5_partial_evidence": 38,
+      "top5_total_miss": 5,
+      "total_miss_question_ids": [
+        "6d550036",
+        "8e91e7d9",
+        "c18a7dc8",
+        "eeda8a6d",
+        "gpt4_f2262a51"
+      ]
+    },
+    "temporal-reasoning": {
+      "average_returned_sessions": 5.110236,
+      "average_target_sessions": 2.204724,
+      "failures_with_enough_returned_but_wrong_coverage": 23,
+      "failures_with_fewer_returned_than_targets": 12,
+      "n": 127,
+      "partial_failure_question_ids": [
+        "0bb5a684",
+        "0bc8ad92",
+        "2ebe6c92",
+        "a3838d2b",
+        "b46e15ed",
+        "b9cfe692",
+        "eac54adc",
+        "gpt4_0b2f1d21",
+        "gpt4_213fd887",
+        "gpt4_2c50253f",
+        "gpt4_2f56ae70",
+        "gpt4_68e94287",
+        "gpt4_7abb270c",
+        "gpt4_7ca326fa",
+        "gpt4_a1b77f9c",
+        "gpt4_c27434e8",
+        "gpt4_d31cdae3",
+        "gpt4_d6585ce8",
+        "gpt4_f420262c",
+        "gpt4_f420262d"
+      ],
+      "partial_share_of_top5_failures": 0.571429,
+      "recall_all_at_5": 0.724409,
+      "recovered_at_10_question_ids": [
+        "2ebe6c92",
+        "9a707b82"
+      ],
+      "top5_failures": 35,
+      "top5_failures_recovered_at_10": 2,
+      "top5_full_evidence": 92,
+      "top5_partial_evidence": 20,
+      "top5_total_miss": 15,
+      "total_miss_question_ids": [
+        "0bc8ad93",
+        "6e984302",
+        "71017277",
+        "9a707b82",
+        "eac54add",
+        "gpt4_1e4a8aec",
+        "gpt4_4929293b",
+        "gpt4_59149c78",
+        "gpt4_5dcc0aab",
+        "gpt4_68e94288",
+        "gpt4_7f6b06db",
+        "gpt4_8279ba03",
+        "gpt4_e061b84f",
+        "gpt4_e061b84g",
+        "gpt4_e414231f"
+      ]
+    }
+  },
+  "diagnosis": {
+    "multi_session_failure_mode": "partial-evidence-dominant",
+    "next_experiment": "candidate-complementarity-within-top5",
+    "top10_widening_is_sufficient": false
+  },
+  "next_candidate_acceptance": {
+    "context_window": 5,
+    "minimum_multi_session_recall_all_at_5": 0.68595,
+    "minimum_net_multi_session_recoveries": 5,
+    "no_regression_metrics": [
+      "multi-session recall_any@5",
+      "temporal-reasoning recall_all@5",
+      "overall recall_all@5",
+      "overall nDCG_any@5"
+    ],
+    "provider_lifecycle_contract_unchanged": true
+  },
+  "source_evidence": {
+    "retrieval_receipt": "evals/m17_longmemeval_retrieval_receipt_v1.json",
+    "retrieval_receipt_sha256": "019994f121f9fe8b2790367e9cc576e25ecdabc4a2b59d7de01b319b157a797c",
+    "rows": "evals/m17_longmemeval_retrieval_rows_v1.jsonl",
+    "rows_sha256": "ce603b497758ed897085b9ef18188d13931a747847a8c31f945d12048a1d9e18",
+    "scored_questions": 419
+  },
+  "version": "m17-retrieval-coverage-characterization-v1"
+}

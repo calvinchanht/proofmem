@@ -1,0 +1,189 @@
+{
+  "benchmark": "Graphiti OSS MCP partition authority and lifecycle provenance source-contract probe",
+  "core": {
+    "add_episode_accepts_group_id": true,
+    "add_episode_parameters": [
+      "name",
+      "episode_body",
+      "source_description",
+      "reference_time",
+      "source",
+      "group_id",
+      "uuid",
+      "update_communities",
+      "entity_types",
+      "excluded_entity_types",
+      "previous_episode_uuids",
+      "edge_types",
+      "edge_type_map",
+      "custom_extraction_instructions",
+      "saga",
+      "saga_previous_episode_uuid"
+    ],
+    "remove_episode_calls": [
+      "Edge.delete_by_uuids",
+      "EntityEdge.get_by_uuids",
+      "EpisodicNode.get_by_uuid",
+      "Node.delete_by_uuids",
+      "edges_to_delete.append",
+      "episode.delete",
+      "get_mentioned_nodes",
+      "nodes_to_delete.append",
+      "self.driver.execute_query"
+    ],
+    "remove_episode_deletes_edges": true,
+    "remove_episode_deletes_episode": true,
+    "remove_episode_deletes_nodes": true,
+    "remove_episode_parameters": [
+      "episode_uuid"
+    ],
+    "supplied_group_id_can_select_database_via_driver_clone": true,
+    "upstream_remove_episode_test": {
+      "asserts_zero_nodes_and_edges_after_remove": true,
+      "calls_remove_episode": true,
+      "zero_asserted_names": [
+        "edge_count",
+        "node_count"
+      ]
+    }
+  },
+  "graphiti": {
+    "commit": "021d3a57d511f21b10adaf7fa923bd5c1fce5e9d",
+    "mcp_server_version": "1.0.2",
+    "tree": "b7f73e12b6a397465579df63c07c79dd2021cf1e",
+    "version": "0.29.3"
+  },
+  "mcp": {
+    "all_direct_uuid_tools_lack_group_or_principal_parameter": true,
+    "all_group_selector_tools_expose_partition_parameter": true,
+    "direct_uuid_tools": {
+      "delete_entity_edge": {
+        "has_group_or_principal_parameter": false,
+        "parameters": [
+          "uuid"
+        ]
+      },
+      "delete_episode": {
+        "has_group_or_principal_parameter": false,
+        "parameters": [
+          "uuid"
+        ]
+      },
+      "get_entity_edge": {
+        "has_group_or_principal_parameter": false,
+        "parameters": [
+          "uuid"
+        ]
+      }
+    },
+    "model_visible_group_selectors": {
+      "add_memory": [
+        "group_id"
+      ],
+      "get_episodes": [
+        "group_ids"
+      ],
+      "search_memory_facts": [
+        "group_ids"
+      ],
+      "search_nodes": [
+        "group_ids"
+      ],
+      "summarize_saga": [
+        "group_id"
+      ]
+    },
+    "tool_parameters": {
+      "add_memory": [
+        "name",
+        "episode_body",
+        "group_id",
+        "source",
+        "source_description",
+        "uuid",
+        "reference_time",
+        "excluded_entity_types",
+        "custom_extraction_instructions",
+        "previous_episode_uuids",
+        "update_communities",
+        "saga",
+        "saga_previous_episode_uuid"
+      ],
+      "delete_entity_edge": [
+        "uuid"
+      ],
+      "delete_episode": [
+        "uuid"
+      ],
+      "get_entity_edge": [
+        "uuid"
+      ],
+      "get_episodes": [
+        "group_ids",
+        "max_episodes"
+      ],
+      "search_memory_facts": [
+        "query",
+        "group_ids",
+        "max_facts",
+        "center_node_uuid",
+        "edge_types",
+        "valid_at_after",
+        "valid_at_before",
+        "invalid_at_after",
+        "invalid_at_before"
+      ],
+      "search_nodes": [
+        "query",
+        "group_ids",
+        "max_nodes",
+        "entity_types",
+        "center_node_uuid"
+      ],
+      "summarize_saga": [
+        "saga_name",
+        "group_id"
+      ]
+    }
+  },
+  "provenance_temporal_surface": {
+    "edge_episode_and_temporal_fields_present": true,
+    "entity_edge_fields": [
+      "attributes",
+      "episodes",
+      "expired_at",
+      "fact",
+      "fact_embedding",
+      "invalid_at",
+      "name",
+      "reference_time",
+      "valid_at"
+    ],
+    "episodic_node_fields": [
+      "content",
+      "entity_edges",
+      "episode_metadata",
+      "source",
+      "source_description",
+      "valid_at"
+    ],
+    "episodic_source_fields_present": true,
+    "node_fields": [
+      "created_at",
+      "group_id",
+      "labels",
+      "name",
+      "uuid"
+    ],
+    "node_group_id_present": true
+  },
+  "sources": {
+    "graphiti_core/edges.py": "0151d72ebfb057033c6d52a163e22f252f67b915722e14315b685c7831b3b1c6",
+    "graphiti_core/graphiti.py": "7c65051a62982d8b510ebdbf37bae4d07020e74520e1f6d9bf8a0ffb26beeccb",
+    "graphiti_core/nodes.py": "529eb74b7c93e7551f6287b1a7bf6818d31fd045623b3260967dad573e4d801c",
+    "mcp_server/pyproject.toml": "3c193099c549a8e8a30906e6083f5936e25003a6143c743c357edb4a9fceb31f",
+    "mcp_server/src/graphiti_mcp_server.py": "0820c7a8124e3dcb7d83c25db8fd01bb5068b7afefe9d1e7d9d3261732a81551",
+    "pyproject.toml": "ebc4891414a5e2a3677b602551715a5fa307519739f7da1bd686c603b472d624",
+    "tests/test_graphiti_mock.py": "6f55331d567b43a091c1b480f5b66c3a8f109b5838d51ba2b02cfe1b0909b1b2"
+  }
+}

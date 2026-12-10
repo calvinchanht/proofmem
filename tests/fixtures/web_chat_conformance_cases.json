@@ -1,0 +1,232 @@
+{
+  "schema_version": "web-chat-conformance-v1",
+  "cases": [
+    {
+      "id": "begin-success",
+      "operation": "memory.begin_turn",
+      "expected_classification": "success",
+      "request": {
+        "contract_version": "lifecycle-v1",
+        "request_id": "fixture-b1",
+        "scope": {"project_id": "ota-memory"},
+        "intent": "resume bounded issue work"
+      },
+      "fake": {
+        "transport": {
+          "response": {
+            "contract_version": "lifecycle-v1",
+            "operation": "memory.begin_turn",
+            "request_id": "fixture-b1",
+            "status": "ok",
+            "memory_used": true,
+            "policy_result": "allowed_scoped",
+            "boundary": {"project_id": "ota-memory"},
+            "latency_ms": 1,
+            "warnings": [],
+            "errors": [],
+            "context": {"records": [{"id": "obs_fixture"}]}
+          }
+        }
+      }
+    },
+    {
+      "id": "begin-no-context",
+      "operation": "memory.begin_turn",
+      "expected_classification": "no_context",
+      "request": {
+        "contract_version": "lifecycle-v1",
+        "request_id": "fixture-b0",
+        "scope": {"project_id": "ota-memory"},
+        "intent": "find no matching context"
+      },
+      "fake": {
+        "transport": {
+          "response": {
+            "contract_version": "lifecycle-v1",
+            "operation": "memory.begin_turn",
+            "request_id": "fixture-b0",
+            "status": "no_context",
+            "memory_used": false,
+            "policy_result": "allowed_scoped",
+            "boundary": {"project_id": "ota-memory"},
+            "latency_ms": 1,
+            "warnings": [],
+            "errors": [],
+            "context": {"records": []}
+          }
+        }
+      }
+    },
+    {
+      "id": "begin-malformed-envelope",
+      "operation": "memory.begin_turn",
+      "expected_classification": "malformed_envelope",
+      "request": {
+        "contract_version": "lifecycle-v1",
+        "request_id": "fixture-bad",
+        "scope": {"project_id": "ota-memory"},
+        "intent": "reject malformed response"
+      },
+      "fake": {"transport": {"response": {"status": "ok"}}}
+    },
+    {
+      "id": "begin-transport-failure",
+      "operation": "memory.begin_turn",
+      "expected_classification": "transport_failure",
+      "request": {
+        "contract_version": "lifecycle-v1",
+        "request_id": "fixture-offline",
+        "scope": {"project_id": "ota-memory"},
+        "intent": "fail closed on fake transport"
+      },
+      "fake": {"transport": {"error": "offline"}}
+    },
+    {
+      "id": "commit-success",
+      "operation": "memory.commit_turn",
+      "expected_classification": "success",
+      "request": {
+        "contract_version": "lifecycle-v1",
+        "request_id": "fixture-c1",
+        "idempotency_key": "fixture-turn-c1",
+        "scope": {"project_id": "ota-memory"},
+        "candidates": [{"candidate_key": "decision", "kind": "observation"}]
+      },
+      "fake": {
+        "transport": {
+          "response": {
+            "contract_version": "lifecycle-v1",
+            "operation": "memory.commit_turn",
+            "request_id": "fixture-c1",
+            "status": "ok",
+            "memory_used": true,
+            "policy_result": "allowed_scoped",
+            "boundary": {"project_id": "ota-memory"},
+            "latency_ms": 1,
+            "warnings": [],
+            "errors": [],
+            "receipt": {"candidates_written": 1}
+          }
+        }
+      }
+    },
+    {
+      "id": "commit-true-no-op",
+      "operation": "memory.commit_turn",
+      "expected_classification": "no_op",
+      "request": {
+        "contract_version": "lifecycle-v1",
+        "request_id": "fixture-c0",
+        "idempotency_key": "fixture-turn-c0",
+        "scope": {"project_id": "ota-memory"},
+        "candidates": []
+      },
+      "fake": {
+        "transport": {
+          "response": {
+            "contract_version": "lifecycle-v1",
+            "operation": "memory.commit_turn",
+            "request_id": "fixture-c0",
+            "status": "no_op",
+            "memory_used": false,
+            "policy_result": "allowed_scoped",
+            "boundary": {"project_id": "ota-memory"},
+            "latency_ms": 1,
+            "warnings": [],
+            "errors": [],
+            "receipt": {"candidates_written": 0}
+          }
+        }
+      }
+    },
+    {
+      "id": "commit-missing-capability",
+      "operation": "memory.commit_turn",
+      "expected_classification": "missing_capability",
+      "request": {
+        "contract_version": "lifecycle-v1",
+        "request_id": "fixture-cap",
+        "idempotency_key": "fixture-turn-cap",
+        "scope": {"project_id": "ota-memory"},
+        "candidates": []
+      },
+      "fake": {
+        "capabilities": [
+          {"name": "memory.begin_turn", "stability": "provisional"},
+          {"name": "memory.commit_turn", "stability": "provisional"}
+        ],
+        "transport": {"response": {}}
+      }
+    },
+    {
+      "id": "flush-success",
+      "operation": "memory.flush_session",
+      "expected_classification": "success",
+      "request": {
+        "contract_version": "lifecycle-v1",
+        "request_id": "fixture-f1",
+        "idempotency_key": "fixture-session-f1",
+        "scope": {"project_id": "ota-memory"},
+        "active_task": "resume bounded issue work"
+      },
+      "fake": {
+        "transport": {
+          "response": {
+            "contract_version": "lifecycle-v1",
+            "operation": "memory.flush_session",
+            "request_id": "fixture-f1",
+            "status": "ok",
+            "memory_used": true,
+            "policy_result": "allowed_scoped",
+            "boundary": {"project_id": "ota-memory"},
+            "latency_ms": 1,
+            "warnings": [],
+            "errors": [],
+            "receipt": {"written": [{"record_id": "evt_fixture"}]}
+          }
+        }
+      }
+    },
+    {
+      "id": "flush-true-no-op",
+      "operation": "memory.flush_session",
+      "expected_classification": "no_op",
+      "request": {
+        "contract_version": "lifecycle-v1",
+        "request_id": "fixture-f0",
+        "idempotency_key": "fixture-session-f0",
+        "scope": {"project_id": "ota-memory"}
+      },
+      "fake": {
+        "transport": {
+          "response": {
+            "contract_version": "lifecycle-v1",
+            "operation": "memory.flush_session",
+            "request_id": "fixture-f0",
+            "status": "no_op",
+            "memory_used": false,
+            "policy_result": "allowed_scoped",
+            "boundary": {"project_id": "ota-memory"},
+            "latency_ms": 1,
+            "warnings": [],
+            "errors": [],
+            "receipt": {"written": []}
+          }
+        }
+      }
+    },
+    {
+      "id": "flush-hidden-transcript-rejected",
+      "operation": "memory.flush_session",
+      "expected_classification": "hidden_transcript_rejected",
+      "request": {
+        "contract_version": "lifecycle-v1",
+        "request_id": "fixture-secret",
+        "idempotency_key": "fixture-session-secret",
+        "scope": {"project_id": "ota-memory"},
+        "transcript": "PRIVATE_TRANSCRIPT_SENTINEL_MUST_NOT_APPEAR_IN_RECEIPT"
+      },
+      "fake": {"transport": {"response": {}}}
+    }
+  ]
+}

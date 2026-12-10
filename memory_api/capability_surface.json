@@ -1,0 +1,613 @@
+{
+  "name": "ota-memory-local-surface",
+  "version": "0.1",
+  "scope": "local-first portable OTA capability contract",
+  "default_agent_operations": [
+    "memory.begin_turn",
+    "memory.commit_turn",
+    "memory.flush_session"
+  ],
+  "operations": [
+    {
+      "name": "memory.record_observation",
+      "intent": "append candidate observed content with provenance",
+      "stability": "stable",
+      "mode": "write",
+      "args": {
+        "required": [
+          "content"
+        ],
+        "optional": {
+          "source_id": "string",
+          "reason": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.record_event",
+      "intent": "append event or release/usage trace",
+      "stability": "stable",
+      "mode": "write",
+      "args": {
+        "required": [
+          "event_type",
+          "summary"
+        ],
+        "optional": {
+          "source_id": "string",
+          "reason": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.get_relevant_context",
+      "intent": "retrieve compact relevant snippets",
+      "stability": "stable",
+      "mode": "read",
+      "args": {
+        "required": [
+          "text"
+        ],
+        "optional": {
+          "limit": "integer"
+        }
+      }
+    },
+    {
+      "name": "memory.get_relevant_context_pack",
+      "intent": "retrieve and pack context within a budget",
+      "stability": "stable",
+      "mode": "read",
+      "args": {
+        "required": [
+          "text"
+        ],
+        "optional": {
+          "limit": "integer",
+          "max_chars": "integer"
+        }
+      }
+    },
+    {
+      "name": "memory.get_relationship_context_pack",
+      "intent": "expand policy-filtered retrieval seeds by one hop over existing memory links",
+      "stability": "provisional",
+      "mode": "read",
+      "args": {
+        "required": [
+          "text"
+        ],
+        "optional": {
+          "seed_limit": "integer",
+          "limit": "integer",
+          "max_chars": "integer"
+        }
+      }
+    },
+    {
+      "name": "memory.search_context",
+      "intent": "explicit search over stored memory",
+      "stability": "stable",
+      "mode": "read",
+      "args": {
+        "required": [
+          "query"
+        ],
+        "optional": {
+          "limit": "integer"
+        }
+      }
+    },
+    {
+      "name": "memory.upsert_project",
+      "intent": "update canonical project projection",
+      "stability": "stable",
+      "mode": "write",
+      "args": {
+        "required": [
+          "name"
+        ],
+        "optional": {
+          "summary": "string",
+          "status": "string",
+          "reason": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.upsert_task",
+      "intent": "update canonical task projection",
+      "stability": "stable",
+      "mode": "write",
+      "args": {
+        "required": [
+          "title"
+        ],
+        "optional": {
+          "summary": "string",
+          "status": "string",
+          "boundary": "object",
+          "source": "object",
+          "reason": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.upsert_preference",
+      "intent": "update canonical actor preference",
+      "stability": "stable",
+      "mode": "write",
+      "args": {
+        "required": [
+          "actor",
+          "key",
+          "value"
+        ],
+        "optional": {
+          "boundary": "object",
+          "source": "object",
+          "reason": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.promote_observation_to_project",
+      "intent": "promote candidate observation to project with conflict links",
+      "stability": "stable",
+      "mode": "write",
+      "args": {
+        "required": [
+          "observation_id",
+          "name"
+        ],
+        "optional": {
+          "status": "string",
+          "reason": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.promote_observation_to_preference",
+      "intent": "promote candidate observation to preference with conflict links",
+      "stability": "stable",
+      "mode": "write",
+      "args": {
+        "required": [
+          "observation_id",
+          "actor",
+          "key"
+        ],
+        "optional": {
+          "reason": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.link",
+      "intent": "create explicit memory relationship",
+      "stability": "stable",
+      "mode": "write",
+      "args": {
+        "required": [
+          "source_type",
+          "source_id",
+          "link_type",
+          "target_type",
+          "target_id",
+          "reason"
+        ],
+        "optional": {}
+      }
+    },
+    {
+      "name": "memory.trace_record",
+      "intent": "inspect record graph/provenance",
+      "stability": "stable",
+      "mode": "read",
+      "args": {
+        "required": [
+          "record_type",
+          "record_id"
+        ],
+        "optional": {
+          "limit": "integer",
+          "depth": "integer"
+        }
+      }
+    },
+    {
+      "name": "memory.review_queue",
+      "intent": "list records by review status",
+      "stability": "stable",
+      "mode": "read",
+      "args": {
+        "required": [],
+        "optional": {
+          "status": "string",
+          "limit": "integer",
+          "record_type": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.resolve_conflict",
+      "intent": "record conflict resolution and status changes",
+      "stability": "stable",
+      "mode": "write",
+      "args": {
+        "required": [
+          "link_id",
+          "resolution"
+        ],
+        "optional": {
+          "reason": "string",
+          "restore_value": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.correct",
+      "intent": "supersede incorrect memory",
+      "stability": "stable",
+      "mode": "write",
+      "args": {
+        "required": [
+          "record_type",
+          "record_id",
+          "reason"
+        ],
+        "optional": {}
+      }
+    },
+    {
+      "name": "memory.forget",
+      "intent": "soft-deactivate memory",
+      "stability": "stable",
+      "mode": "write",
+      "args": {
+        "required": [
+          "record_type",
+          "record_id",
+          "reason"
+        ],
+        "optional": {}
+      }
+    },
+    {
+      "name": "memory.begin_turn",
+      "intent": "retrieve one bounded scoped provenance-bearing context packet for the current web-chat turn",
+      "stability": "stable",
+      "mode": "read",
+      "args": {
+        "required": [
+          "intent",
+          "request_id",
+          "scope"
+        ],
+        "types": {
+          "scope": "object"
+        },
+        "optional": {
+          "contract_version": "string",
+          "session": "object",
+          "resume_seed": "string",
+          "relationship_mode": "string",
+          "budget": "object",
+          "strict": "boolean"
+        }
+      }
+    },
+    {
+      "name": "memory.commit_turn",
+      "intent": "persist only explicit host-selected append-first turn candidates with durable replay receipts",
+      "stability": "stable",
+      "mode": "write",
+      "args": {
+        "required": [
+          "request_id",
+          "idempotency_key",
+          "scope",
+          "candidates"
+        ],
+        "types": {
+          "scope": "object",
+          "candidates": "array"
+        },
+        "optional": {
+          "contract_version": "string",
+          "session": "object",
+          "selection_policy": "string",
+          "strict": "boolean"
+        }
+      }
+    },
+    {
+      "name": "memory.flush_session",
+      "intent": "persist one bounded provider-independent continuation handoff with durable replay receipt",
+      "stability": "stable",
+      "mode": "write",
+      "args": {
+        "required": [
+          "request_id",
+          "idempotency_key",
+          "scope"
+        ],
+        "types": {
+          "scope": "object"
+        },
+        "optional": {
+          "reason": "string",
+          "active_task": "string",
+          "transcript_summary": "string",
+          "decisions": "array",
+          "open_questions": "array",
+          "artifacts": "array",
+          "risks": "array",
+          "next_actions": "array",
+          "source_record_refs": "array",
+          "budget": "object",
+          "contract_version": "string",
+          "session": "object",
+          "strict": "boolean"
+        }
+      }
+    },
+    {
+      "name": "memory.self_use.recall",
+      "intent": "recall relevant memory for a task slice and return a RecallReceipt",
+      "stability": "provisional",
+      "mode": "read",
+      "args": {
+        "required": [
+          "query"
+        ],
+        "optional": {
+          "limit": "integer",
+          "mode": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.self_use.store",
+      "intent": "store a self-use iteration result and return a StoreReceipt",
+      "stability": "provisional",
+      "mode": "write",
+      "args": {
+        "required": [
+          "content"
+        ],
+        "optional": {
+          "context": "string",
+          "external_refs": "object"
+        }
+      }
+    },
+    {
+      "name": "memory.self_use.summarize",
+      "intent": "summarize bounded self-use state and return a SummaryReceipt",
+      "stability": "provisional",
+      "mode": "write",
+      "args": {
+        "required": [
+          "scope",
+          "text"
+        ],
+        "optional": {
+          "max_chars": "integer"
+        }
+      }
+    },
+    {
+      "name": "memory.self_use.decide",
+      "intent": "recommend a next task slice using recalled memory and return a DecisionReceipt",
+      "stability": "provisional",
+      "mode": "read",
+      "args": {
+        "required": [
+          "task_slice",
+          "candidates"
+        ],
+        "optional": {}
+      }
+    },
+    {
+      "name": "memory.earo.record_external_reference",
+      "intent": "append a structured external architecture reference observation",
+      "stability": "provisional",
+      "mode": "write",
+      "args": {
+        "required": [
+          "title"
+        ],
+        "optional": {
+          "url": "string",
+          "summary": "string",
+          "source_type": "string",
+          "authority": "string",
+          "tags": "string",
+          "reason": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.earo.record_source_claim",
+      "intent": "append a structured source claim tied to an external reference",
+      "stability": "provisional",
+      "mode": "write",
+      "args": {
+        "required": [
+          "reference_title",
+          "claim"
+        ],
+        "optional": {
+          "url": "string",
+          "stance": "string",
+          "authority": "string",
+          "quote": "string",
+          "tags": "string",
+          "reason": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.earo.record_design_pattern",
+      "intent": "append a structured design pattern extracted from external references",
+      "stability": "provisional",
+      "mode": "write",
+      "args": {
+        "required": [
+          "name",
+          "summary"
+        ],
+        "optional": {
+          "problem": "string",
+          "solution": "string",
+          "tradeoffs": "string",
+          "reference_title": "string",
+          "url": "string",
+          "authority": "string",
+          "tags": "string",
+          "reason": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.earo.record_memory_component",
+      "intent": "append a structured memory-system component extracted from an external reference",
+      "stability": "provisional",
+      "mode": "write",
+      "args": {
+        "required": [
+          "reference_title",
+          "name",
+          "component_type"
+        ],
+        "optional": {
+          "runtime_role": "string",
+          "storage_role": "string",
+          "retrieval_role": "string",
+          "write_role": "string",
+          "safety_role": "string",
+          "ota_tier_mapping": "string",
+          "confidence": "string",
+          "source_path": "string",
+          "url": "string",
+          "authority": "string",
+          "tags": "string",
+          "reason": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.procedure.record_candidate",
+      "intent": "append an advisory L4 procedure candidate for explicit review",
+      "stability": "provisional",
+      "mode": "write",
+      "args": {
+        "required": [
+          "name",
+          "summary",
+          "steps"
+        ],
+        "optional": {
+          "applicability": "string",
+          "constraints": "string",
+          "scope_type": "string",
+          "scope_id": "string",
+          "authority": "string",
+          "confidence": "string",
+          "source_ref": "string",
+          "tags": "string",
+          "actor": "string",
+          "reason": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.procedure.review_candidate",
+      "intent": "read and digest one unreviewed L4 procedure candidate for explicit review",
+      "stability": "provisional",
+      "mode": "read",
+      "args": {
+        "required": [
+          "candidate_id"
+        ],
+        "optional": {}
+      }
+    },
+    {
+      "name": "memory.procedure.approve_candidate",
+      "intent": "create a zero-write approval receipt for one reviewed procedure candidate snapshot",
+      "stability": "provisional",
+      "mode": "read",
+      "args": {
+        "required": [
+          "candidate_id",
+          "reviewed_candidate_digest",
+          "actor",
+          "reason",
+          "procedure_version"
+        ],
+        "optional": {}
+      }
+    },
+    {
+      "name": "memory.procedure.activate_approved",
+      "intent": "atomically establish approved procedural memory from one valid serialized approval receipt",
+      "stability": "provisional",
+      "mode": "write",
+      "args": {
+        "required": [
+          "approval_json"
+        ],
+        "optional": {}
+      }
+    },
+    {
+      "name": "memory.procedure.transition_lifecycle",
+      "intent": "atomically retire or supersede one approved procedure with explicit digest-bound audit evidence",
+      "stability": "provisional",
+      "mode": "write",
+      "args": {
+        "required": [
+          "procedure_id",
+          "expected_approval_digest",
+          "target_status",
+          "actor",
+          "reason"
+        ],
+        "optional": {
+          "replacement_procedure_id": "string"
+        }
+      }
+    },
+    {
+      "name": "memory.flush_thread_context",
+      "intent": "create thread handoff receipt",
+      "stability": "provisional",
+      "mode": "write",
+      "args": {
+        "required": [],
+        "optional": {
+          "agent_id": "string",
+          "thread_id": "string",
+          "job_id": "string",
+          "reason": "string",
+          "active_task": "string",
+          "transcript_summary": "string"
+        }
+      }
+    }
+  ],
+  "local_only": [
+    "memory.export_json",
+    "memory.import_json",
+    "memory.backup",
+    "memory.doctor"
+  ],
+  "non_goals": [
+    "No orchestration-framework API dependency",
+    "No OTA computer-use repo dependency",
+    "No remote provider assumption"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "artifacts": {
+    "rows": "evals/m17_mem0_oracle_state_pilot_rows_v1.jsonl",
+    "rows_sha256": "386331faea5a756c27b08551dcd68eda161a4efae8dc8c02581c582773a9a2ea",
+    "summary": "evals/m17_mem0_oracle_state_pilot_summary_v1.json",
+    "summary_sha256": "031e17fe15a0c070d73a6a6d3023fb5b371286d002d134802c9f4d73eae0995d"
+  },
+  "benchmark": "Mem0 explicit oracle-transition lifecycle-state pilot on Memora",
+  "by_period": {
+    "monthly": {
+      "append_only_stale_leaf_leakage": 1.0,
+      "clean_current_state_rate": 1.0,
+      "current_leaf_recall": 1.0,
+      "current_targets": 44,
+      "inactive_records_hidden_rate": 1.0,
+      "questions": 10,
+      "stale_leaf_leakage": 0.0,
+      "stale_targets": 72
+    },
+    "weekly": {
+      "append_only_stale_leaf_leakage": 1.0,
+      "clean_current_state_rate": 1.0,
+      "current_leaf_recall": 1.0,
+      "current_targets": 59,
+      "inactive_records_hidden_rate": 1.0,
+      "questions": 10,
+      "stale_leaf_leakage": 0.0,
+      "stale_targets": 21
+    }
+  },
+  "by_task_type": {
+    "recommending": {
+      "append_only_stale_leaf_leakage": 1.0,
+      "clean_current_state_rate": 1.0,
+      "current_leaf_recall": 1.0,
+      "current_targets": 24,
+      "inactive_records_hidden_rate": 1.0,
+      "questions": 10,
+      "stale_leaf_leakage": 0.0,
+      "stale_targets": 50
+    },
+    "remembering": {
+      "append_only_stale_leaf_leakage": 1.0,
+      "clean_current_state_rate": 1.0,
+      "current_leaf_recall": 1.0,
+      "current_targets": 79,
+      "inactive_records_hidden_rate": 1.0,
+      "questions": 10,
+      "stale_leaf_leakage": 0.0,
+      "stale_targets": 43
+    }
+  },
+  "caveats": [
+    "Memora annotations provide the intended state mutation; memory inference and LLM extraction are disabled.",
+    "FastEmbed and local-path Qdrant are operational components only; retrieval quality is not scored.",
+    "This is a 20-question stratified pilot, not the full 400-question Memora component matrix and not an end-to-end benchmark.",
+    "The exact Memora Track-2/FAMA provider-eval path remains separately credential/execution-boundary gated."
+  ],
+  "command": "/tmp/mem0-v2.0.18-venv/bin/python scripts/benchmark_mem0_memora_oracle_state.py --memora-root /tmp/Memora --mem0-root /tmp/mem0-v2.0.18 --case weekly/sales_manager --case monthly/content_writer --output-jsonl /tmp/ota-mem0-stratified-963f195.jsonl --summary-json /tmp/ota-mem0-stratified-963f195-summary.json",
+  "competitor": {
+    "commit": "c427a453a89c5a3fee73cdb2e4c4df6a651e1692",
+    "name": "Mem0 OSS",
+    "tree": "a5c7228ce2a59c2391b4e0e22dfe7463bff8c4f9",
+    "version": "2.0.18"
+  },
+  "dataset": {
+    "commit": "a6493188efc836d6511ed5e4163fe3ba87da30ff",
+    "repository": "geniesinc/Memora",
+    "tree": "2190343c1b7b34911af1067b6f2e3cddd81477f6"
+  },
+  "ingestion": {
+    "active_records": 56,
+    "commits": 314,
+    "expiry_forgets": 4,
+    "inactive_records_hidden": true,
+    "memory_sessions": 310,
+    "persona_period_runs": 2,
+    "source_sessions": 791,
+    "synthetic_preconditions": 0
+  },
+  "interpretation": [
+    "Pinned Mem0 matched OTA-Memory on this oracle-fed explicit lifecycle-state component: all current leaves were present and no stale leaf leaked across the 20-question stratified pilot.",
+    "The append-only control leaked every stale target, so the selected cases contain substantial obsolete-state pressure.",
+    "Therefore explicit update/delete stale-state suppression is not a defensible unique OTA-Memory edge by itself.",
+    "This result does not measure Mem0 automatic extraction, retrieval ranking, answer generation, LLM judging, owner isolation, provenance, explicit write governance, host continuity, or end-to-end Memora FAMA."
+  ],
+  "metrics": {
+    "append_only_stale_leaf_leakage": 1.0,
+    "clean_current_state_rate": 1.0,
+    "current_leaf_recall": 1.0,
+    "current_targets": 103,
+    "inactive_records_hidden_rate": 1.0,
+    "questions": 20,
+    "stale_leaf_leakage": 0.0,
+    "stale_targets": 93
+  },
+  "scope": {
+    "embedder": "fastembed",
+    "embedder_model": "BAAI/bge-small-en-v1.5",
+    "embedding_dims": 384,
+    "excluded_task": "reasoning",
+    "included_tasks": [
+      "remembering",
+      "recommending"
+    ],
+    "llm_extraction": false,
+    "llm_judge": false,
+    "llm_reader": false,
+    "memory_inference": false,
+    "oracle_annotations": true,
+    "telemetry": false,
+    "vector_store": "qdrant local path"
+  },
+  "selected_cases": [
+    "weekly/sales_manager",
+    "monthly/content_writer"
+  ],
+  "self_review": {
+    "exploratory_result_reproduced_from_committed_source": true,
+    "mem0_checkout_clean_after_run": true,
+    "memora_checkout_clean_after_run": true,
+    "pre_run_version_probe_residue": "A separate Mem0 version/path verification import at 22:10 UTC omitted MEM0_DIR and created $HOME/.mem0/config.json. Mtime tied it to that operation; it was removed and absence reverified. The benchmark process itself sets a temporary MEM0_DIR before importing Mem0.",
+    "synthetic_preconditions": 0
+  },
+  "source": {
+    "benchmark_script": "scripts/benchmark_mem0_memora_oracle_state.py",
+    "benchmark_script_sha256": "2ee0360ac9b2c83f461f032628f896335a0b16b08c49b4bca26b406a2d1129c1",
+    "commit": "963f195b0d7648d4d07ebafeaaf25e7edd58d8ee",
+    "repository": "private-canonical-source",
+    "tree": "b49946d4fe661eb05fe2aed1e62d169b316928c6"
+  },
+  "version": "m17-mem0-oracle-state-pilot-receipt-v1"
+}

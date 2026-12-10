@@ -1,0 +1,111 @@
+{
+  "answer_time_stale_filtering": {
+    "case_count": 3,
+    "cases": [
+      {
+        "name": "correction",
+        "replacement_present": true,
+        "stale_text_absent": true,
+        "test": "test_correction_removes_stale_text_from_answer_time_provider_context"
+      },
+      {
+        "explicit_empty": true,
+        "name": "forget",
+        "records_empty": true,
+        "stale_text_absent": true,
+        "test": "test_forget_removes_stale_text_from_answer_time_provider_context"
+      },
+      {
+        "name": "supersession",
+        "replacement_present": true,
+        "stale_text_absent": true,
+        "test": "test_supersession_exposes_only_replacement_to_answer_time_provider_context"
+      }
+    ],
+    "measured_path": "reference local-host response controller -> provider memory_context"
+  },
+  "claims": {
+    "answer_time_stale_evidence_filtering_supported": true,
+    "competitor_vulnerability_claim_supported": false,
+    "explicit_read_write_lifecycle_supported": true,
+    "export_ready": false,
+    "host_controlled_owner_boundary_supported": true,
+    "typed_provenance_preserving_deactivation_supported": true,
+    "unique_isolation_history_provenance_claim_supported": false,
+    "universal_best_claim_supported": false,
+    "universal_retrieval_superiority_supported": false
+  },
+  "evidence_base_ref": "87aa0d0956a2b0e4ad6ce2f57809ef521336c45c",
+  "evidence_base_tree": "fed8396bc2b2ceea847f80d1455ba4cfb903290b",
+  "issue": 90,
+  "lifecycle_surface": {
+    "default_operation_count": 3,
+    "default_provider_operations": [
+      "memory.begin_turn",
+      "memory.commit_turn",
+      "memory.flush_session"
+    ],
+    "extra_default_operation_allowed": false
+  },
+  "owner_boundary": {
+    "adapter_regressions": [
+      "test_top_level_owner_and_store_routing_inputs_are_rejected",
+      "test_nested_scope_routing_poison_cannot_override_local_owner_or_store",
+      "test_local_store_factory_binds_owner_and_exact_default_surface",
+      "test_local_store_factory_fails_closed_on_foreign_owner"
+    ],
+    "clean_empty_count": 4,
+    "cross_owner_attempts": 12,
+    "cross_owner_fail_closed": 12,
+    "cross_owner_leakage": 0,
+    "provider_can_choose_owner_agent_id": false,
+    "representative_fixture_count": 4,
+    "useful_recall_count": 4
+  },
+  "read_write_boundary": {
+    "begin_turn_zero_implicit_durable_writes_supported": true,
+    "observer_invariants": [
+      "PRAGMA data_version unchanged",
+      "all durable table row counts unchanged"
+    ],
+    "source_test": "tests/test_lifecycle.py::LifecycleBeginTurnTests.test_begin_turn_performs_zero_durable_writes"
+  },
+  "reverify_when": [
+    "any source_current evidence file changes",
+    "provider lifecycle surface changes",
+    "owner/store routing contract changes",
+    "correction/forget/supersession semantics change",
+    "answer-time memory_context integration changes"
+  ],
+  "scope": "Public-neutral synthesis of the current host-controlled owner/lifecycle contract using evidence already inside the accepted public export; no provider execution or runtime change.",
+  "source_current": {
+    "normalized_sha256": {
+      "docs/memory_boundary_policy.md": "c0e6dbddfff7c1dc0b358e2597232acf483ba62eb0227c1bd71d25619fd4821e",
+      "docs/public_threat_model.md": "8f8cb65d8dea9111ee173b9cafeebf6c78e2403e58ba238eca852c5109cff80f",
+      "docs/web_chat_lifecycle_contract.md": "e03a8ec3266572638ff6539a5402f797d4f737a0e333408a01b0047261a61ff2",
+      "docs/write_policy.md": "718a454f106df24b0c4aa9adf3418afdf60416732fcbb637a546bd0ec55be98f",
+      "evals/m17_owner_boundary_comparison_receipt_v1.json": "2a5db6073c41b022e81fedcad30761cbcca9ce5a23c513872d91304bd6da584b",
+      "evals/m17_provenance_retention_comparison_receipt_v1.json": "3b216dee90c67759c70804639f74d778ec380701d0463fdef92ec269235906fa",
+      "tests/test_lifecycle.py": "389b78e6a869f163907f7e763bc7fe03017cd7d937f1d3d41bc534438fcc35c0",
+      "tests/test_lifecycle_answer_context.py": "61ff1645a9c531646029b7418cd8e241bf45e3b312df979b708240804bb8d11d",
+      "tests/test_reference_web_chat_adapter.py": "89a274ed1963ff0529f98c7e0bc9765fca3f62db929b5fe965044332de37c136"
+    }
+  },
+  "typed_deactivation": {
+    "correction": {
+      "explicit_link": true,
+      "inactive_target_excluded_from_recall": true,
+      "link_type": "corrects",
+      "review_status": "superseded",
+      "source_refs_retained": true
+    },
+    "forget": {
+      "explicit_link": true,
+      "inactive_target_excluded_from_recall": true,
+      "link_type": "forgets",
+      "review_status": "forgotten",
+      "source_refs_retained": true
+    }
+  },
+  "version": "public-trust-lifecycle-posture-v1"
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": "web-chat-telemetry-examples-v1",
+  "examples": [
+    {
+      "id": "useful-read",
+      "operation": "memory.begin_turn",
+      "status": "ok",
+      "memory_used": true,
+      "lifecycle": {
+        "records_used": 2,
+        "omitted_records": 1,
+        "latency_ms": 4.2,
+        "estimated_tokens": 84
+      },
+      "host_observation": {
+        "influence_state": "useful",
+        "next_action_changed": true,
+        "retry_count": 0,
+        "tool_call_count": 1,
+        "task_blocked": false
+      },
+      "assessment": {
+        "correct_empty": false,
+        "true_no_op": false,
+        "receipt_complete": true
+      }
+    },
+    {
+      "id": "correct-empty-read",
+      "operation": "memory.begin_turn",
+      "status": "no_context",
+      "memory_used": false,
+      "lifecycle": {
+        "records_used": 0,
+        "omitted_records": 0,
+        "latency_ms": 2.1,
+        "estimated_tokens": 0
+      },
+      "host_observation": {
+        "influence_state": "none",
+        "next_action_changed": false,
+        "retry_count": 0,
+        "tool_call_count": 1,
+        "task_blocked": false
+      },
+      "assessment": {
+        "correct_empty": true,
+        "true_no_op": false,
+        "receipt_complete": true
+      }
+    },
+    {
+      "id": "explicit-candidate-write",
+      "operation": "memory.commit_turn",
+      "status": "ok",
+      "memory_used": true,
+      "lifecycle": {
+        "candidates_received": 1,
+        "candidates_written": 1,
+        "candidates_replayed": 0,
+        "candidates_skipped": 0,
+        "candidates_failed": 0,
+        "latency_ms": 5.3
+      },
+      "host_observation": {
+        "influence_state": "not_applicable",
+        "next_action_changed": false,
+        "retry_count": 0,
+        "tool_call_count": 1,
+        "task_blocked": false
+      },
+      "assessment": {
+        "correct_empty": false,
+        "true_no_op": false,
+        "receipt_complete": true
+      }
+    },
+    {
+      "id": "true-no-op-write",
+      "operation": "memory.commit_turn",
+      "status": "no_op",
+      "memory_used": false,
+      "lifecycle": {
+        "candidates_received": 0,
+        "candidates_written": 0,
+        "candidates_replayed": 0,
+        "candidates_skipped": 0,
+        "candidates_failed": 0,
+        "latency_ms": 2.7
+      },
+      "host_observation": {
+        "influence_state": "not_applicable",
+        "next_action_changed": false,
+        "retry_count": 0,
+        "tool_call_count": 1,
+        "task_blocked": false
+      },
+      "assessment": {
+        "correct_empty": false,
+        "true_no_op": true,
+        "receipt_complete": true
+      }
+    },
+    {
+      "id": "recoverable-friction",
+      "operation": "memory.begin_turn",
+      "status": "ok",
+      "memory_used": true,
+      "lifecycle": {
+        "records_used": 1,
+        "omitted_records": 0,
+        "latency_ms": 8.9,
+        "estimated_tokens": 36
+      },
+      "host_observation": {
+        "influence_state": "neutral",
+        "next_action_changed": false,
+        "retry_count": 1,
+        "tool_call_count": 2,
+        "task_blocked": false
+      },
+      "assessment": {
+        "correct_empty": false,
+        "true_no_op": false,
+        "receipt_complete": true
+      }
+    }
+  ]
+}

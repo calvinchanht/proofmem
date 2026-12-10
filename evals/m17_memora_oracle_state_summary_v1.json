@@ -1,0 +1,106 @@
+{
+  "artifacts": {
+    "rows_sha256": "addb03f98f34054690839d1b005b173285e6561f2ffecf7c533bbb962194ea2f"
+  },
+  "benchmark": "Memora oracle-transition lifecycle state",
+  "by_period": {
+    "monthly": {
+      "append_only_stale_leaf_leakage": 1.0,
+      "clean_current_state_rate": 1.0,
+      "current_leaf_recall": 1.0,
+      "current_targets": 548,
+      "inactive_records_hidden_rate": 1.0,
+      "questions": 100,
+      "stale_leaf_leakage": 0.0,
+      "stale_targets": 639
+    },
+    "quarterly": {
+      "append_only_stale_leaf_leakage": 0.9980906921241051,
+      "clean_current_state_rate": 1.0,
+      "current_leaf_recall": 1.0,
+      "current_targets": 2315,
+      "inactive_records_hidden_rate": 1.0,
+      "questions": 200,
+      "stale_leaf_leakage": 0.0,
+      "stale_targets": 2095
+    },
+    "weekly": {
+      "append_only_stale_leaf_leakage": 1.0,
+      "clean_current_state_rate": 1.0,
+      "current_leaf_recall": 1.0,
+      "current_targets": 497,
+      "inactive_records_hidden_rate": 1.0,
+      "questions": 100,
+      "stale_leaf_leakage": 0.0,
+      "stale_targets": 247
+    }
+  },
+  "by_task_type": {
+    "recommending": {
+      "append_only_stale_leaf_leakage": 1.0,
+      "clean_current_state_rate": 1.0,
+      "current_leaf_recall": 1.0,
+      "current_targets": 1322,
+      "inactive_records_hidden_rate": 1.0,
+      "questions": 200,
+      "stale_leaf_leakage": 0.0,
+      "stale_targets": 1929
+    },
+    "remembering": {
+      "append_only_stale_leaf_leakage": 0.9961977186311787,
+      "clean_current_state_rate": 1.0,
+      "current_leaf_recall": 1.0,
+      "current_targets": 2038,
+      "inactive_records_hidden_rate": 1.0,
+      "questions": 200,
+      "stale_leaf_leakage": 0.0,
+      "stale_targets": 1052
+    }
+  },
+  "ingestion": {
+    "active_records": 2039,
+    "commits": 10692,
+    "expiry_forgets": 101,
+    "inactive_records_hidden": true,
+    "memory_sessions": 10591,
+    "persona_period_runs": 30,
+    "source_sessions": 27614,
+    "synthetic_preconditions": 0
+  },
+  "memora_commit": "a6493188efc836d6511ed5e4163fe3ba87da30ff",
+  "metrics": {
+    "append_only_stale_leaf_leakage": 0.9986581683998658,
+    "clean_current_state_rate": 1.0,
+    "current_leaf_recall": 1.0,
+    "current_targets": 3360,
+    "inactive_records_hidden_rate": 1.0,
+    "questions": 400,
+    "stale_leaf_leakage": 0.0,
+    "stale_targets": 2981
+  },
+  "notes": [
+    "Every OTA mutation is executed through memory.commit_turn explicit candidates.",
+    "Each persona-period replays the complete Memora memory-operation stream relevant to remembering/recommending before scoring its end-of-period questions.",
+    "Reasoning-only food-expense, step-tracker, and goal state is excluded consistently with the reasoning-task exclusion.",
+    "Expired calendar events are forgotten deterministically from created_at + relative-day date before the evaluation date.",
+    "Append-only ablation receives the same snapshots but never deactivates stale state.",
+    "These metrics are not Memora FAMA and must not be compared directly with FAMA leaderboard scores."
+  ],
+  "scope": {
+    "excluded_state_classes": [
+      "food_expenses",
+      "step_tracker",
+      "goals"
+    ],
+    "excluded_task": "reasoning",
+    "included_tasks": [
+      "remembering",
+      "recommending"
+    ],
+    "llm_extraction": false,
+    "llm_judge": false,
+    "llm_reader": false,
+    "oracle_annotations": true,
+    "reasoning_exclusion": "reader arithmetic/aggregation is outside memory-state correctness"
+  }
+}

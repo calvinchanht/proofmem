@@ -1,0 +1,76 @@
+name: Bug report
+description: Report reproducible behavior that does not match the documented contract
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Do not use a public issue for a suspected security vulnerability; follow SECURITY.md instead. Remove credentials, private conversations, production database contents, backups, and other non-public data before posting.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Provide the installed version or exact commit when known.
+      placeholder: 0.x.y or full commit SHA
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include operating system, Python version, and relevant local integration details without machine-specific secrets.
+      placeholder: Linux / Python 3.13 / local SQLite
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and why it differs from the documented contract.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Provide the smallest safe sequence that reproduces the issue. Prefer synthetic data.
+      placeholder: Steps, command sequence, or small synthetic example
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: State the behavior you expected and the relevant contract or documentation when known.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation already performed
+      description: List focused tests, doctor output, or other safe evidence already checked. Redact private paths and data.
+  - type: dropdown
+    id: boundary
+    attributes:
+      label: Area affected
+      options:
+        - Recall or context
+        - Explicit write or lifecycle
+        - Ownership or trust boundary
+        - Persistence, migration, backup, or restore
+        - Public API or compatibility
+        - Packaging or installation
+        - Documentation or examples
+        - Benchmark or evaluation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Privacy and security check
+      options:
+        - label: I removed credentials, private conversations, production databases/backups, and other non-public data from this report.
+          required: true
+        - label: This report is not a security vulnerability that should use the private reporting path in SECURITY.md.
+          required: true

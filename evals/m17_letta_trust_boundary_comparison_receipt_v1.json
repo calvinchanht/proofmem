@@ -1,0 +1,74 @@
+{
+  "version": "m17-letta-trust-boundary-comparison-receipt-v1",
+  "benchmark": "Trust-boundary and lifecycle-history comparison: OTA-Memory v1 vs pinned Letta OSS",
+  "source": {
+    "repository": "private-canonical-source",
+    "ota_probe_source_commit": "55f3fc99fa12c3023eafc8861d2d09191e0ba30a",
+    "ota_probe_source_tree": "3db882d997259a4bc5523db243eadb29b2f86f6e",
+    "probe_script": "scripts/probe_letta_trust_boundaries.py",
+    "probe_script_sha256": "ea0bfbfc947b8556f17edf9380a88efc1e6724ce76b8254ee6fc15e4cc42d5c9"
+  },
+  "letta_oss": {
+    "repository": "letta-ai/letta",
+    "version": "0.16.8",
+    "commit": "1131535716e8a31c9a437f8695e25ac98f203a24",
+    "tree": "8d53781fa7c433a2071b578fcbae67b68063fa10"
+  },
+  "artifacts": {
+    "letta_probe": "evals/m17_letta_trust_boundaries_probe_v1.json",
+    "letta_probe_sha256": "849b20c19c9aa9668d487337f6faeed59430d818f6f146f00c932769d38844d2",
+    "ota_owner_boundary_receipt": "evals/m17_owner_boundary_comparison_receipt_v1.json",
+    "ota_owner_boundary_receipt_sha256": "2a5db6073c41b022e81fedcad30761cbcca9ce5a23c513872d91304bd6da584b",
+    "ota_provenance_receipt": "evals/m17_provenance_retention_comparison_receipt_v1.json",
+    "ota_provenance_receipt_sha256": "3b216dee90c67759c70804639f74d778ec380701d0463fdef92ec269235906fa"
+  },
+  "measured_differences": {
+    "ota_provider_can_choose_owner_agent_id": false,
+    "ota_cross_owner_attempts": 12,
+    "ota_cross_owner_fail_closed": 12,
+    "ota_cross_owner_leakage": 0,
+    "ota_correction_source_refs_retained": true,
+    "ota_forget_source_refs_retained": true,
+    "ota_correction_explicit_link": true,
+    "ota_forget_explicit_link": true,
+    "ota_inactive_targets_excluded_from_recall": true,
+    "letta_rest_accepts_user_id_header_as_actor_id": true,
+    "letta_actor_lookup_uses_requested_actor_or_default": true,
+    "letta_all_block_routes_derive_actor_from_header": true,
+    "letta_create_assigns_actor_organization": true,
+    "letta_update_reads_block_with_actor": true,
+    "letta_delete_reads_block_with_actor": true,
+    "letta_retrieve_reads_block_with_actor": true,
+    "letta_list_applies_organization_access_predicate": true,
+    "letta_organization_access_predicate_uses_actor_organization": true,
+    "letta_secure_mode_is_optional": true,
+    "letta_secure_mode_uses_single_server_password": true,
+    "letta_secure_mode_source_binds_password_to_actor_id": false,
+    "letta_block_history_records_actor_type_and_id": true,
+    "letta_block_history_records_metadata": true,
+    "letta_checkpoint_is_explicit_service_method": true,
+    "letta_normal_update_calls_checkpoint": false,
+    "letta_production_checkpoint_call_site_count": 0,
+    "letta_block_history_has_typed_deactivation_status": false,
+    "letta_block_history_has_typed_lifecycle_link": false,
+    "letta_block_delete_is_hard_delete": true,
+    "letta_block_history_cascades_on_block_delete": true,
+    "letta_block_delete_preserves_history_tombstone": false
+  },
+  "interpretation": [
+    "Pinned Letta OSS has a genuine organization-scoped data layer: block creation writes actor.organization_id and block list/read/update/delete paths pass the selected actor through organization-aware ORM access checks.",
+    "Therefore OTA-Memory should not claim that server-side organization scoping is unique. Letta is a stronger trust-boundary control than a bare caller-filtered memory library surface.",
+    "At the inspected OSS REST boundary, user_id is accepted as the actor-selection header and get_actor_or_default resolves that requested actor. Optional secure mode protects the server with one password but the inspected middleware does not bind that password to the user_id header. This is a source-contract observation, not an authentication vulnerability claim: deployments can add trusted reverse proxies or other identity middleware outside this surface.",
+    "Letta BlockHistory preserves checkpoint state, arbitrary block metadata, and editor actor_type/actor_id, so OTA-Memory should not claim generic history or actor-attributed history as unique.",
+    "The inspected normal block update path does not automatically create BlockHistory checkpoints, no production checkpoint_block_async call sites exist in the pinned letta package, and hard block deletion cascades its BlockHistory rows. That differs from OTA-Memory's built-in correction/forget model, where source-bearing inactive records and typed corrects/forgets links remain durable while inactive targets are excluded from normal recall.",
+    "Across Mem0, Graphiti, and Letta controls, the defensible OTA hypothesis narrows further to a compact host-owned durable-owner boundary combined with explicit candidate-only writes and provenance-preserving typed lifecycle deactivation, rather than generic isolation, provenance, history, or stale-state deletion alone."
+  ],
+  "caveats": [
+    "This is a pinned OSS source-contract comparison, not a live Letta deployment authorization test and not a vulnerability claim.",
+    "A Letta deployment can place authenticated reverse proxies, managed identity services, or other authorization policy in front of the inspected OSS REST routes; those wrappers are outside this probe.",
+    "The probe does not launch Letta, PostgreSQL, an LLM, a sandbox, or an embedding/retrieval path and therefore does not measure Letta runtime isolation, memory quality, QA accuracy, latency, cost, or user-perceived usefulness.",
+    "BlockHistory is an explicit checkpoint/undo facility; absence of a production call site in the pinned letta package does not prove applications cannot invoke it directly or build another audit mechanism.",
+    "OTA-Memory's owner/provenance evidence is likewise scoped to its tested local/store and provider contracts, not universal cloud multi-tenant security or tamper resistance.",
+    "No universal-best or replacement decision should be made from this component comparison alone."
+  ]
+}

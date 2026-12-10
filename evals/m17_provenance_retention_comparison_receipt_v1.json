@@ -1,0 +1,99 @@
+{
+  "artifacts": {
+    "probe": "evals/m17_provenance_retention_probe_v1.json",
+    "probe_sha256": "b13c8b9832f589954ebb4361109b01e969dbe8de67d0aa73a2cf0247a5ecd492"
+  },
+  "benchmark": "Provenance retention across lifecycle deactivation: OTA-Memory v1 vs pinned Mem0 OSS",
+  "caveats": [
+    "This compares the probed built-in surfaces only and is not a claim that Mem0 applications cannot persist provenance in a separate database or wrapper.",
+    "Mem0 history still preserves meaningful event/text timestamps and actor_id/role fields; the result is specifically about arbitrary source metadata supplied on the active memory record.",
+    "OTA persistent provenance is local SQLite evidence, not proof of universal cloud compliance or tamper resistance.",
+    "This result does not measure extraction, retrieval ranking, QA quality, or user-perceived usefulness."
+  ],
+  "competitor": {
+    "commit": "c427a453a89c5a3fee73cdb2e4c4df6a651e1692",
+    "name": "Mem0 OSS",
+    "version": "2.0.18"
+  },
+  "interpretation": [
+    "OTA-Memory retains arbitrary source external_refs on the original durable record after both correction and forget, creates explicit lifecycle links to that target, changes review status to superseded/forgotten, and excludes the inactive target from recall.",
+    "Pinned Mem0 OSS retains arbitrary source metadata on the active vector record across update. After delete, get returns no active record and built-in history reports ADD/UPDATE/DELETE with text/event/actor-role fields, but the probed arbitrary source fields are not present in history rows.",
+    "For audit-heavy autonomous agents, provenance-preserving tombstones/links are a second plausible OTA differentiation axis alongside host-enforced owner identity."
+  ],
+  "measured_differences": {
+    "mem0_active_source_metadata_retained_through_update": true,
+    "mem0_deleted_record_available": false,
+    "mem0_history_retains_actor_or_role_fields": true,
+    "mem0_history_retains_arbitrary_source_fields": false,
+    "ota_correction_explicit_link": true,
+    "ota_correction_source_refs_retained": true,
+    "ota_forget_explicit_link": true,
+    "ota_forget_source_refs_retained": true,
+    "ota_inactive_targets_excluded_from_recall": true
+  },
+  "mem0_oss": {
+    "active_source_metadata_after_update": true,
+    "active_source_metadata_before_update": true,
+    "history_events": [
+      "ADD",
+      "UPDATE",
+      "DELETE"
+    ],
+    "history_keys": [
+      "actor_id",
+      "created_at",
+      "event",
+      "id",
+      "is_deleted",
+      "memory_id",
+      "new_memory",
+      "old_memory",
+      "role",
+      "updated_at"
+    ],
+    "history_retains_actor_or_role_fields": true,
+    "history_retains_arbitrary_source_fields": false,
+    "record_available_after_delete": false
+  },
+  "ota_memory": {
+    "correction": {
+      "expected_review_status": "superseded",
+      "inactive_target_excluded_from_recall": true,
+      "lifecycle_link_count": 1,
+      "lifecycle_link_type": "corrects",
+      "source_refs_present_after": true,
+      "source_refs_present_before": true,
+      "source_refs_unchanged": true,
+      "target_review_status": "superseded"
+    },
+    "forget": {
+      "expected_review_status": "forgotten",
+      "inactive_target_excluded_from_recall": true,
+      "lifecycle_link_count": 1,
+      "lifecycle_link_type": "forgets",
+      "source_refs_present_after": true,
+      "source_refs_present_before": true,
+      "source_refs_unchanged": true,
+      "target_review_status": "forgotten"
+    }
+  },
+  "source": {
+    "commit": "5b6a2cb41fd59c7c6c6ec208bc5674bcf29e63fc",
+    "ota_adapter_source": "memory_api/adapter_local.py",
+    "ota_adapter_source_sha256": "a9062e8bfbb0fb9d9e095c343c173e499f80e62c1340d78c8d0a1505abaad834",
+    "ota_operations_source": "memory_api/operations.py",
+    "ota_operations_source_sha256": "6f9a077d45a15f135a8544e32e39791647283e269e6bd75d2393933056a8580b",
+    "ota_storage_source": "memory_api/storage.py",
+    "ota_storage_source_sha256": "31a25038f3af4a4e8a2528f616bc08beab4e214cee2e81602a41dc41d638be92",
+    "probe_script": "scripts/probe_provenance_retention.py",
+    "probe_script_sha256": "cdf188c88cd49218a9ad54c835dbf104fdf7184f98d381481b1b71b58cf9a922",
+    "repository": "private-canonical-source",
+    "tree": "c0b309a1d1bca42676ddf9a7de8adc9a15d74ac6"
+  },
+  "source_fields": [
+    "source_uri",
+    "claim_id",
+    "content_sha256"
+  ],
+  "version": "m17-provenance-retention-comparison-receipt-v1"
+}

@@ -1,0 +1,101 @@
+{
+  "artifacts": {
+    "rows_sha256": "386331faea5a756c27b08551dcd68eda161a4efae8dc8c02581c582773a9a2ea"
+  },
+  "benchmark": "Mem0 explicit oracle-transition lifecycle state on Memora",
+  "by_period": {
+    "monthly": {
+      "append_only_stale_leaf_leakage": 1.0,
+      "clean_current_state_rate": 1.0,
+      "current_leaf_recall": 1.0,
+      "current_targets": 44,
+      "inactive_records_hidden_rate": 1.0,
+      "questions": 10,
+      "stale_leaf_leakage": 0.0,
+      "stale_targets": 72
+    },
+    "weekly": {
+      "append_only_stale_leaf_leakage": 1.0,
+      "clean_current_state_rate": 1.0,
+      "current_leaf_recall": 1.0,
+      "current_targets": 59,
+      "inactive_records_hidden_rate": 1.0,
+      "questions": 10,
+      "stale_leaf_leakage": 0.0,
+      "stale_targets": 21
+    }
+  },
+  "by_task_type": {
+    "recommending": {
+      "append_only_stale_leaf_leakage": 1.0,
+      "clean_current_state_rate": 1.0,
+      "current_leaf_recall": 1.0,
+      "current_targets": 24,
+      "inactive_records_hidden_rate": 1.0,
+      "questions": 10,
+      "stale_leaf_leakage": 0.0,
+      "stale_targets": 50
+    },
+    "remembering": {
+      "append_only_stale_leaf_leakage": 1.0,
+      "clean_current_state_rate": 1.0,
+      "current_leaf_recall": 1.0,
+      "current_targets": 79,
+      "inactive_records_hidden_rate": 1.0,
+      "questions": 10,
+      "stale_leaf_leakage": 0.0,
+      "stale_targets": 43
+    }
+  },
+  "ingestion": {
+    "active_records": 56,
+    "commits": 314,
+    "expiry_forgets": 4,
+    "inactive_records_hidden": true,
+    "memory_sessions": 310,
+    "persona_period_runs": 2,
+    "source_sessions": 791,
+    "synthetic_preconditions": 0
+  },
+  "mem0_commit": "c427a453a89c5a3fee73cdb2e4c4df6a651e1692",
+  "mem0_version": "2.0.18",
+  "memora_commit": "a6493188efc836d6511ed5e4163fe3ba87da30ff",
+  "metrics": {
+    "append_only_stale_leaf_leakage": 1.0,
+    "clean_current_state_rate": 1.0,
+    "current_leaf_recall": 1.0,
+    "current_targets": 103,
+    "inactive_records_hidden_rate": 1.0,
+    "questions": 20,
+    "stale_leaf_leakage": 0.0,
+    "stale_targets": 93
+  },
+  "notes": [
+    "Memora annotations provide the intended mutation; this does not test Mem0 automatic extraction.",
+    "Mem0 add uses infer=False; updates and deletes use the released explicit Memory API.",
+    "Local Qdrant and FastEmbed avoid Docker, Ollama, managed vector stores, and LLM calls.",
+    "Embedding choice is operational only because scoring inspects current state by record id, not retrieval ranking.",
+    "These metrics are not Memora FAMA and must not be compared directly with end-to-end leaderboard scores."
+  ],
+  "scope": {
+    "embedder": "fastembed",
+    "embedder_model": "BAAI/bge-small-en-v1.5",
+    "embedding_dims": 384,
+    "excluded_task": "reasoning",
+    "included_tasks": [
+      "remembering",
+      "recommending"
+    ],
+    "llm_extraction": false,
+    "llm_judge": false,
+    "llm_reader": false,
+    "memory_inference": false,
+    "oracle_annotations": true,
+    "telemetry": false,
+    "vector_store": "qdrant local path"
+  },
+  "selected_cases": [
+    "weekly/sales_manager",
+    "monthly/content_writer"
+  ]
+}

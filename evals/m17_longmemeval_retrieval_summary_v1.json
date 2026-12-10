@@ -1,0 +1,207 @@
+{
+  "benchmark": "LongMemEval-S cleaned / official session semantics",
+  "dataset": "/tmp/longmemeval_s_cleaned.json",
+  "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "index_latency_ms": {
+    "p50": 18.322,
+    "p95": 35.21
+  },
+  "metrics": {
+    "ndcg_any@1": 0.8544152744630071,
+    "ndcg_any@10": 0.8589835368896682,
+    "ndcg_any@3": 0.8526137973700592,
+    "ndcg_any@30": 0.8610006435649354,
+    "ndcg_any@5": 0.8549353318996608,
+    "ndcg_any@50": 0.8610006435649354,
+    "recall_all@1": 0.22911694510739858,
+    "recall_all@10": 0.8042959427207638,
+    "recall_all@3": 0.7589498806682577,
+    "recall_all@30": 0.8114558472553699,
+    "recall_all@5": 0.7923627684964201,
+    "recall_all@50": 0.8114558472553699,
+    "recall_any@1": 0.8544152744630071,
+    "recall_any@10": 0.9403341288782816,
+    "recall_any@3": 0.9307875894988067,
+    "recall_any@30": 0.9474940334128878,
+    "recall_any@5": 0.9331742243436754,
+    "recall_any@50": 0.9474940334128878
+  },
+  "notes": [
+    "retrieval-only benchmark",
+    "sessions indexed as explicit benchmark observations",
+    "no LLM or embedding model used"
+  ],
+  "question_types": {
+    "knowledge-update": {
+      "metrics": {
+        "ndcg_any@1": 0.9722222222222222,
+        "ndcg_any@10": 0.9784221476438498,
+        "ndcg_any@3": 0.9714777031994054,
+        "ndcg_any@30": 0.9784221476438498,
+        "ndcg_any@5": 0.9784221476438498,
+        "ndcg_any@50": 0.9784221476438498,
+        "recall_all@1": 0.013888888888888888,
+        "recall_all@10": 0.9861111111111112,
+        "recall_all@3": 0.9583333333333334,
+        "recall_all@30": 0.9861111111111112,
+        "recall_all@5": 0.9861111111111112,
+        "recall_all@50": 0.9861111111111112,
+        "recall_any@1": 0.9722222222222222,
+        "recall_any@10": 1.0,
+        "recall_any@3": 1.0,
+        "recall_any@30": 1.0,
+        "recall_any@5": 1.0,
+        "recall_any@50": 1.0
+      },
+      "questions": 72,
+      "retrieval_latency_ms": {
+        "p50": 32.388000000000005,
+        "p95": 70.714
+      }
+    },
+    "multi-session": {
+      "metrics": {
+        "ndcg_any@1": 0.8842975206611571,
+        "ndcg_any@10": 0.8090496837452407,
+        "ndcg_any@3": 0.7997952660770964,
+        "ndcg_any@30": 0.8090496837452407,
+        "ndcg_any@5": 0.803647004766175,
+        "ndcg_any@50": 0.8090496837452407,
+        "recall_all@1": 0.0,
+        "recall_all@10": 0.6528925619834711,
+        "recall_all@3": 0.5619834710743802,
+        "recall_all@30": 0.6528925619834711,
+        "recall_all@5": 0.6446280991735537,
+        "recall_all@50": 0.6528925619834711,
+        "recall_any@1": 0.8842975206611571,
+        "recall_any@10": 0.9586776859504132,
+        "recall_any@3": 0.9586776859504132,
+        "recall_any@30": 0.9586776859504132,
+        "recall_any@5": 0.9586776859504132,
+        "recall_any@50": 0.9586776859504132
+      },
+      "questions": 121,
+      "retrieval_latency_ms": {
+        "p50": 29.397,
+        "p95": 71.73
+      }
+    },
+    "single-session-assistant": {
+      "metrics": {
+        "ndcg_any@1": 1.0,
+        "ndcg_any@10": 1.0,
+        "ndcg_any@3": 1.0,
+        "ndcg_any@30": 1.0,
+        "ndcg_any@5": 1.0,
+        "ndcg_any@50": 1.0,
+        "recall_all@1": 1.0,
+        "recall_all@10": 1.0,
+        "recall_all@3": 1.0,
+        "recall_all@30": 1.0,
+        "recall_all@5": 1.0,
+        "recall_all@50": 1.0,
+        "recall_any@1": 1.0,
+        "recall_any@10": 1.0,
+        "recall_any@3": 1.0,
+        "recall_any@30": 1.0,
+        "recall_any@5": 1.0,
+        "recall_any@50": 1.0
+      },
+      "questions": 5,
+      "retrieval_latency_ms": {
+        "p50": 46.933,
+        "p95": 56.392
+      }
+    },
+    "single-session-preference": {
+      "metrics": {
+        "ndcg_any@1": 0.4666666666666667,
+        "ndcg_any@10": 0.7334973167161827,
+        "ndcg_any@3": 0.7087286502380972,
+        "ndcg_any@30": 0.7586311991566376,
+        "ndcg_any@5": 0.7087286502380972,
+        "ndcg_any@50": 0.7586311991566376,
+        "recall_all@1": 0.4666666666666667,
+        "recall_all@10": 0.8,
+        "recall_all@3": 0.7333333333333333,
+        "recall_all@30": 0.9,
+        "recall_all@5": 0.7333333333333333,
+        "recall_all@50": 0.9,
+        "recall_any@1": 0.4666666666666667,
+        "recall_any@10": 0.8,
+        "recall_any@3": 0.7333333333333333,
+        "recall_any@30": 0.9,
+        "recall_any@5": 0.7333333333333333,
+        "recall_any@50": 0.9
+      },
+      "questions": 30,
+      "retrieval_latency_ms": {
+        "p50": 43.841,
+        "p95": 82.984
+      }
+    },
+    "single-session-user": {
+      "metrics": {
+        "ndcg_any@1": 0.984375,
+        "ndcg_any@10": 0.9921875,
+        "ndcg_any@3": 0.984375,
+        "ndcg_any@30": 0.9921875,
+        "ndcg_any@5": 0.9921875,
+        "ndcg_any@50": 0.9921875,
+        "recall_all@1": 0.984375,
+        "recall_all@10": 1.0,
+        "recall_all@3": 0.984375,
+        "recall_all@30": 1.0,
+        "recall_all@5": 1.0,
+        "recall_all@50": 1.0,
+        "recall_any@1": 0.984375,
+        "recall_any@10": 1.0,
+        "recall_any@3": 0.984375,
+        "recall_any@30": 1.0,
+        "recall_any@5": 1.0,
+        "recall_any@50": 1.0
+      },
+      "questions": 64,
+      "retrieval_latency_ms": {
+        "p50": 19.5095,
+        "p95": 50.122
+      }
+    },
+    "temporal-reasoning": {
+      "metrics": {
+        "ndcg_any@1": 0.7795275590551181,
+        "ndcg_any@10": 0.7958092605649936,
+        "ndcg_any@3": 0.7973362186238269,
+        "ndcg_any@30": 0.7965269867360434,
+        "ndcg_any@5": 0.7934516720610284,
+        "ndcg_any@50": 0.7965269867360434,
+        "recall_all@1": 0.10236220472440945,
+        "recall_all@10": 0.7401574803149606,
+        "recall_all@3": 0.7165354330708661,
+        "recall_all@30": 0.7401574803149606,
+        "recall_all@5": 0.7244094488188977,
+        "recall_all@50": 0.7401574803149606,
+        "recall_any@1": 0.7795275590551181,
+        "recall_any@10": 0.889763779527559,
+        "recall_any@3": 0.8818897637795275,
+        "recall_any@30": 0.889763779527559,
+        "recall_any@5": 0.8818897637795275,
+        "recall_any@50": 0.889763779527559
+      },
+      "questions": 127,
+      "retrieval_latency_ms": {
+        "p50": 26.431,
+        "p95": 55.611
+      }
+    }
+  },
+  "retrieval_latency_ms": {
+    "p50": 28.958,
+    "p95": 65.068
+  },
+  "scored_questions": 419,
+  "skipped": {
+    "abstention": 30,
+    "no_user_target": 51
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "build_ms": {
+    "p50": 14.26045602420345,
+    "p95": 43.326975021045655
+  },
+  "metrics": {
+    "ndcg_any@1": 0.7064439140811456,
+    "ndcg_any@10": 0.7939275523541853,
+    "ndcg_any@3": 0.7453021374852961,
+    "ndcg_any@30": 0.8198259823851707,
+    "ndcg_any@5": 0.771504553827599,
+    "ndcg_any@50": 0.8248899191219347,
+    "recall_all@1": 0.17899761336515513,
+    "recall_all@10": 0.8233890214797136,
+    "recall_all@3": 0.6539379474940334,
+    "recall_all@30": 0.9570405727923628,
+    "recall_all@5": 0.7422434367541766,
+    "recall_all@50": 1.0,
+    "recall_any@1": 0.7064439140811456,
+    "recall_any@10": 0.9260143198090692,
+    "recall_any@3": 0.8448687350835322,
+    "recall_any@30": 0.9904534606205251,
+    "recall_any@5": 0.8878281622911695,
+    "recall_any@50": 1.0
+  },
+  "query_ms": {
+    "p50": 0.6887830095365644,
+    "p95": 5.322070966940373
+  },
+  "question_types": {
+    "knowledge-update": {
+      "n": 72,
+      "ndcg_any@5": 0.9291776417043945,
+      "recall_all@10": 0.9722222222222222,
+      "recall_all@5": 0.9583333333333334,
+      "recall_any@5": 0.9861111111111112
+    },
+    "multi-session": {
+      "n": 121,
+      "ndcg_any@5": 0.6956203168295664,
+      "recall_all@10": 0.7024793388429752,
+      "recall_all@5": 0.5619834710743802,
+      "recall_any@5": 0.9008264462809917
+    },
+    "single-session-assistant": {
+      "n": 5,
+      "ndcg_any@5": 0.8,
+      "recall_all@10": 0.8,
+      "recall_all@5": 0.8,
+      "recall_any@5": 0.8
+    },
+    "single-session-preference": {
+      "n": 30,
+      "ndcg_any@5": 0.5707737541096567,
+      "recall_all@10": 0.7333333333333333,
+      "recall_all@5": 0.7,
+      "recall_any@5": 0.7
+    },
+    "single-session-user": {
+      "n": 64,
+      "ndcg_any@5": 0.9030004636596903,
+      "recall_all@10": 0.9375,
+      "recall_all@5": 0.9375,
+      "recall_any@5": 0.9375
+    },
+    "temporal-reasoning": {
+      "n": 127,
+      "ndcg_any@5": 0.7344434426548042,
+      "recall_all@10": 0.8188976377952756,
+      "recall_all@5": 0.7007874015748031,
+      "recall_any@5": 0.84251968503937
+    }
+  },
+  "scored_questions": 419,
+  "skipped": {
+    "abstention": 30,
+    "no_user_target": 51
+  }
+}

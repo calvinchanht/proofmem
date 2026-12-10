@@ -1,0 +1,61 @@
+{
+  "version": "m17-graphiti-boundary-comparison-receipt-v1",
+  "benchmark": "Host-enforced partition authority and lifecycle provenance: OTA-Memory v1 vs pinned Graphiti OSS MCP/source surfaces",
+  "artifacts": {
+    "graphiti_probe": "evals/m17_graphiti_mcp_boundaries_probe_v1.json",
+    "graphiti_probe_sha256": "00660d5edfc918d60b94d89c581b63dba2b74e26fc25cb3c57a8597c17f13ca5",
+    "ota_owner_boundary_receipt": "evals/m17_owner_boundary_comparison_receipt_v1.json",
+    "ota_owner_boundary_receipt_sha256": "2a5db6073c41b022e81fedcad30761cbcca9ce5a23c513872d91304bd6da584b",
+    "ota_provenance_receipt": "evals/m17_provenance_retention_comparison_receipt_v1.json",
+    "ota_provenance_receipt_sha256": "3b216dee90c67759c70804639f74d778ec380701d0463fdef92ec269235906fa"
+  },
+  "graphiti_oss": {
+    "repository": "getzep/graphiti",
+    "version": "0.29.3",
+    "commit": "021d3a57d511f21b10adaf7fa923bd5c1fce5e9d",
+    "tree": "b7f73e12b6a397465579df63c07c79dd2021cf1e",
+    "mcp_server_version": "1.0.2"
+  },
+  "source": {
+    "ota_probe_source_commit": "40660d6bbbd232ff75fab64f5ce8c59c12e83084",
+    "ota_probe_source_tree": "572495294da0134b2545079a8be4e195d831ce0e",
+    "probe_script": "scripts/probe_graphiti_mcp_boundaries.py",
+    "probe_script_sha256": "e2f3ac496eaff098eafc15d203d80c0b681518eb17c06712b8763d6af94e524a"
+  },
+  "measured_differences": {
+    "ota_provider_can_choose_owner_agent_id": false,
+    "ota_cross_owner_attempts": 12,
+    "ota_cross_owner_fail_closed": 12,
+    "ota_cross_owner_leakage": 0,
+    "ota_correction_source_refs_retained": true,
+    "ota_forget_source_refs_retained": true,
+    "ota_correction_explicit_link": true,
+    "ota_forget_explicit_link": true,
+    "ota_inactive_targets_excluded_from_recall": true,
+    "graphiti_all_group_selector_tools_expose_partition_parameter": true,
+    "graphiti_all_direct_uuid_tools_lack_group_or_principal_parameter": true,
+    "graphiti_core_add_episode_accepts_group_id": true,
+    "graphiti_supplied_group_id_can_select_database_via_driver_clone": true,
+    "graphiti_episodic_source_fields_present": true,
+    "graphiti_edge_episode_and_temporal_fields_present": true,
+    "graphiti_remove_episode_deletes_episode": true,
+    "graphiti_remove_episode_deletes_nodes": true,
+    "graphiti_remove_episode_deletes_edges": true,
+    "graphiti_upstream_remove_episode_fixture_asserts_zero_nodes_and_edges": true
+  },
+  "interpretation": [
+    "Pinned Graphiti OSS has genuine provenance and temporal-history primitives: episodic source/source_description/metadata and edge episode/valid/invalid/expired fields. OTA-Memory therefore cannot defensibly claim that provenance or temporal history itself is unique.",
+    "Graphiti MCP exposes group_id/group_ids to model-visible add/search/get-episodes/saga tools, and its core add_episode accepts a caller-supplied group_id that can select a database through driver cloning. For this pinned surface, partition selection is an application/tool input rather than a stable host-owned identity invariant.",
+    "Graphiti direct UUID get/delete tools accept UUID only and no group/principal parameter. This is an API-responsibility observation, not proof of unauthorized access, because an embedding server can constrain database, driver, UUID capabilities, or caller authorization outside the probed function signature.",
+    "OTA-Memory's stronger measured combination is narrower: the provider cannot choose owner_agent_id, representative same-project foreign-owner attempts fail closed with zero leakage, and explicit correction/forget preserves source evidence plus typed lifecycle links while excluding inactive records from recall.",
+    "The next defensible open-source positioning hypothesis is host-enforced partition/owner authority plus provenance-preserving explicit deactivation, not generic provenance/history superiority."
+  ],
+  "caveats": [
+    "This is a pinned source-contract comparison. It does not launch Graphiti, a graph database, the MCP server, an embedding model, or an LLM, and it does not measure runtime authorization enforcement.",
+    "Graphiti is an OSS library/server surface that applications can wrap with authentication, authorization, fixed group scopes, database routing, or capability checks; model-visible group selectors are not by themselves a vulnerability.",
+    "The absence of group/principal parameters on direct UUID tools does not prove cross-group access because external request routing or database scoping can supply an authorization boundary outside those function signatures.",
+    "The probed upstream remove_episode fixture asserts zero nodes and edges after removing a single-episode fixture. It does not establish all multi-episode/shared-entity deletion or audit-retention semantics.",
+    "Graphiti's rich episodic and bi-temporal provenance is a real product strength and narrows any OTA differentiation claim.",
+    "This comparison does not measure extraction quality, retrieval ranking, end-to-end QA, latency, context tokens, operational recovery, or user-perceived usefulness."
+  ]
+}

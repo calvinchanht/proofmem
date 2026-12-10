@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use ProofMem, please cite this software."
+title: "ProofMem"
+type: software
+authors:
+  - family-names: Chan
+    given-names: Hang Tat
+version: 0.1.86.dev0
+license: MIT

@@ -1,0 +1,56 @@
+{
+  "benchmark": "Provenance retention across lifecycle deactivation",
+  "mem0_commit": "c427a453a89c5a3fee73cdb2e4c4df6a651e1692",
+  "mem0_oss": {
+    "active_source_metadata_after_update": true,
+    "active_source_metadata_before_update": true,
+    "history_events": [
+      "ADD",
+      "UPDATE",
+      "DELETE"
+    ],
+    "history_keys": [
+      "actor_id",
+      "created_at",
+      "event",
+      "id",
+      "is_deleted",
+      "memory_id",
+      "new_memory",
+      "old_memory",
+      "role",
+      "updated_at"
+    ],
+    "history_retains_actor_or_role_fields": true,
+    "history_retains_arbitrary_source_fields": false,
+    "record_available_after_delete": false
+  },
+  "mem0_version": "2.0.18",
+  "ota_memory": {
+    "correction": {
+      "expected_review_status": "superseded",
+      "inactive_target_excluded_from_recall": true,
+      "lifecycle_link_count": 1,
+      "lifecycle_link_type": "corrects",
+      "source_refs_present_after": true,
+      "source_refs_present_before": true,
+      "source_refs_unchanged": true,
+      "target_review_status": "superseded"
+    },
+    "forget": {
+      "expected_review_status": "forgotten",
+      "inactive_target_excluded_from_recall": true,
+      "lifecycle_link_count": 1,
+      "lifecycle_link_type": "forgets",
+      "source_refs_present_after": true,
+      "source_refs_present_before": true,
+      "source_refs_unchanged": true,
+      "target_review_status": "forgotten"
+    }
+  },
+  "source_fields": [
+    "source_uri",
+    "claim_id",
+    "content_sha256"
+  ]
+}

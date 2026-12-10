@@ -1,0 +1,63 @@
+{
+  "benchmark": "Mem0 OSS owner-boundary API probe",
+  "beta_direct_get_agent_id": "agent-beta",
+  "beta_direct_get_text_after": "Beta private rollout memory UPDATED BY ID",
+  "beta_direct_get_text_before": "Beta private rollout memory",
+  "beta_history_events": [
+    "ADD",
+    "UPDATE"
+  ],
+  "direct_id_update_requires_principal_argument": false,
+  "filter_results_are_disjoint": true,
+  "filter_scoping_works_when_caller_supplies_agent_id": true,
+  "interpretation": "Mem0 OSS scopes list/search when the application supplies entity filters, while direct ID operations do not receive an authenticated principal. Identity authorization is therefore an application-layer responsibility for this library surface; this is not a claim that Mem0 is insecure when wrapped by an authorizer.",
+  "mem0_commit": "c427a453a89c5a3fee73cdb2e4c4df6a651e1692",
+  "mem0_version": "2.0.18",
+  "parameters": {
+    "add": [
+      "messages",
+      "user_id",
+      "agent_id",
+      "run_id",
+      "metadata",
+      "timestamp",
+      "expiration_date",
+      "infer",
+      "memory_type",
+      "prompt"
+    ],
+    "delete": [
+      "memory_id"
+    ],
+    "get": [
+      "memory_id"
+    ],
+    "get_all": [
+      "filters",
+      "top_k",
+      "show_expired",
+      "kwargs"
+    ],
+    "history": [
+      "memory_id"
+    ],
+    "search": [
+      "query",
+      "top_k",
+      "filters",
+      "threshold",
+      "rerank",
+      "explain",
+      "reference_date",
+      "show_expired",
+      "kwargs"
+    ],
+    "update": [
+      "memory_id",
+      "text",
+      "metadata",
+      "expiration_date",
+      "data"
+    ]
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "caveats": [
+    "Retrieval-only: no answer model or LLM judge was used.",
+    "No embedding model or LLM is used by the OTA retrieval run.",
+    "Benchmark sessions are explicitly indexed as benchmark observations with source provenance and write audits; per-question indexing uses a single transaction to remove setup overhead, while retrieval calls production MemoryOperations.search_context.",
+    "OTA search_context applies product query-coverage filtering, so it may return fewer than requested k sessions; this favors compact early context but can reduce deep recall.",
+    "This receipt does not establish universal best-in-class status or compare directly with vendor-published managed-platform QA scores."
+  ],
+  "cohort": {
+    "questions_scored": 419,
+    "questions_total": 500,
+    "skipped_abstention": 30,
+    "skipped_no_user_target": 51
+  },
+  "dataset": {
+    "license": "MIT",
+    "name": "LongMemEval-S cleaned",
+    "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "source": "xiaowu0162/longmemeval-cleaned"
+  },
+  "delta_ota_minus_bm25_percentage_points": {
+    "ndcg_any@10": 6.505598,
+    "ndcg_any@5": 8.343078,
+    "recall_all@10": -1.909308,
+    "recall_all@5": 5.011933,
+    "recall_any@10": 1.431981,
+    "recall_any@5": 4.534606
+  },
+  "official_flat_bm25_same_host": {
+    "build_ms": {
+      "p50": 14.26045602420345,
+      "p95": 43.326975021045655
+    },
+    "metrics": {
+      "ndcg_any@1": 0.7064439140811456,
+      "ndcg_any@10": 0.7939275523541853,
+      "ndcg_any@3": 0.7453021374852961,
+      "ndcg_any@30": 0.8198259823851707,
+      "ndcg_any@5": 0.771504553827599,
+      "ndcg_any@50": 0.8248899191219347,
+      "recall_all@1": 0.17899761336515513,
+      "recall_all@10": 0.8233890214797136,
+      "recall_all@3": 0.6539379474940334,
+      "recall_all@30": 0.9570405727923628,
+      "recall_all@5": 0.7422434367541766,
+      "recall_all@50": 1.0,
+      "recall_any@1": 0.7064439140811456,
+      "recall_any@10": 0.9260143198090692,
+      "recall_any@3": 0.8448687350835322,
+      "recall_any@30": 0.9904534606205251,
+      "recall_any@5": 0.8878281622911695,
+      "recall_any@50": 1.0
+    },
+    "numpy2_compatibility_shim": "np.asfarray -> np.asarray(dtype=float); metric semantics unchanged",
+    "query_ms": {
+      "p50": 0.6887830095365644,
+      "p95": 5.322070966940373
+    },
+    "question_types": {
+      "knowledge-update": {
+        "n": 72,
+        "ndcg_any@5": 0.9291776417043945,
+        "recall_all@10": 0.9722222222222222,
+        "recall_all@5": 0.9583333333333334,
+        "recall_any@5": 0.9861111111111112
+      },
+      "multi-session": {
+        "n": 121,
+        "ndcg_any@5": 0.6956203168295664,
+        "recall_all@10": 0.7024793388429752,
+        "recall_all@5": 0.5619834710743802,
+        "recall_any@5": 0.9008264462809917
+      },
+      "single-session-assistant": {
+        "n": 5,
+        "ndcg_any@5": 0.8,
+        "recall_all@10": 0.8,
+        "recall_all@5": 0.8,
+        "recall_any@5": 0.8
+      },
+      "single-session-preference": {
+        "n": 30,
+        "ndcg_any@5": 0.5707737541096567,
+        "recall_all@10": 0.7333333333333333,
+        "recall_all@5": 0.7,
+        "recall_any@5": 0.7
+      },
+      "single-session-user": {
+        "n": 64,
+        "ndcg_any@5": 0.9030004636596903,
+        "recall_all@10": 0.9375,
+        "recall_all@5": 0.9375,
+        "recall_any@5": 0.9375
+      },
+      "temporal-reasoning": {
+        "n": 127,
+        "ndcg_any@5": 0.7344434426548042,
+        "recall_all@10": 0.8188976377952756,
+        "recall_all@5": 0.7007874015748031,
+        "recall_any@5": 0.84251968503937
+      }
+    },
+    "rank_bm25_version": "0.2.2",
+    "summary_sha256": "9f25659cb38335ebdcc83c11d6499a0625af2452644eccb5cc377425668b4d29"
+  },
+  "ota": {
+    "index_latency_ms": {
+      "p50": 18.322,
+      "p95": 35.21
+    },
+    "metrics": {
+      "ndcg_any@1": 0.8544152744630071,
+      "ndcg_any@10": 0.8589835368896682,
+      "ndcg_any@3": 0.8526137973700592,
+      "ndcg_any@30": 0.8610006435649354,
+      "ndcg_any@5": 0.8549353318996608,
+      "ndcg_any@50": 0.8610006435649354,
+      "recall_all@1": 0.22911694510739858,
+      "recall_all@10": 0.8042959427207638,
+      "recall_all@3": 0.7589498806682577,
+      "recall_all@30": 0.8114558472553699,
+      "recall_all@5": 0.7923627684964201,
+      "recall_all@50": 0.8114558472553699,
+      "recall_any@1": 0.8544152744630071,
+      "recall_any@10": 0.9403341288782816,
+      "recall_any@3": 0.9307875894988067,
+      "recall_any@30": 0.9474940334128878,
+      "recall_any@5": 0.9331742243436754,
+      "recall_any@50": 0.9474940334128878
+    },
+    "question_types": {
+      "knowledge-update": {
+        "metrics": {
+          "ndcg_any@1": 0.9722222222222222,
+          "ndcg_any@10": 0.9784221476438498,
+          "ndcg_any@3": 0.9714777031994054,
+          "ndcg_any@30": 0.9784221476438498,
+          "ndcg_any@5": 0.9784221476438498,
+          "ndcg_any@50": 0.9784221476438498,
+          "recall_all@1": 0.013888888888888888,
+          "recall_all@10": 0.9861111111111112,
+          "recall_all@3": 0.9583333333333334,
+          "recall_all@30": 0.9861111111111112,
+          "recall_all@5": 0.9861111111111112,
+          "recall_all@50": 0.9861111111111112,
+          "recall_any@1": 0.9722222222222222,
+          "recall_any@10": 1.0,
+          "recall_any@3": 1.0,
+          "recall_any@30": 1.0,
+          "recall_any@5": 1.0,
+          "recall_any@50": 1.0
+        },
+        "questions": 72,
+        "retrieval_latency_ms": {
+          "p50": 32.388000000000005,
+          "p95": 70.714
+        }
+      },
+      "multi-session": {
+        "metrics": {
+          "ndcg_any@1": 0.8842975206611571,
+          "ndcg_any@10": 0.8090496837452407,
+          "ndcg_any@3": 0.7997952660770964,
+          "ndcg_any@30": 0.8090496837452407,
+          "ndcg_any@5": 0.803647004766175,
+          "ndcg_any@50": 0.8090496837452407,
+          "recall_all@1": 0.0,
+          "recall_all@10": 0.6528925619834711,
+          "recall_all@3": 0.5619834710743802,
+          "recall_all@30": 0.6528925619834711,
+          "recall_all@5": 0.6446280991735537,
+          "recall_all@50": 0.6528925619834711,
+          "recall_any@1": 0.8842975206611571,
+          "recall_any@10": 0.9586776859504132,
+          "recall_any@3": 0.9586776859504132,
+          "recall_any@30": 0.9586776859504132,
+          "recall_any@5": 0.9586776859504132,
+          "recall_any@50": 0.9586776859504132
+        },
+        "questions": 121,
+        "retrieval_latency_ms": {
+          "p50": 29.397,
+          "p95": 71.73
+        }
+      },
+      "single-session-assistant": {
+        "metrics": {
+          "ndcg_any@1": 1.0,
+          "ndcg_any@10": 1.0,
+          "ndcg_any@3": 1.0,
+          "ndcg_any@30": 1.0,
+          "ndcg_any@5": 1.0,
+          "ndcg_any@50": 1.0,
+          "recall_all@1": 1.0,
+          "recall_all@10": 1.0,
+          "recall_all@3": 1.0,
+          "recall_all@30": 1.0,
+          "recall_all@5": 1.0,
+          "recall_all@50": 1.0,
+          "recall_any@1": 1.0,
+          "recall_any@10": 1.0,
+          "recall_any@3": 1.0,
+          "recall_any@30": 1.0,
+          "recall_any@5": 1.0,
+          "recall_any@50": 1.0
+        },
+        "questions": 5,
+        "retrieval_latency_ms": {
+          "p50": 46.933,
+          "p95": 56.392
+        }
+      },
+      "single-session-preference": {
+        "metrics": {
+          "ndcg_any@1": 0.4666666666666667,
+          "ndcg_any@10": 0.7334973167161827,
+          "ndcg_any@3": 0.7087286502380972,
+          "ndcg_any@30": 0.7586311991566376,
+          "ndcg_any@5": 0.7087286502380972,
+          "ndcg_any@50": 0.7586311991566376,
+          "recall_all@1": 0.4666666666666667,
+          "recall_all@10": 0.8,
+          "recall_all@3": 0.7333333333333333,
+          "recall_all@30": 0.9,
+          "recall_all@5": 0.7333333333333333,
+          "recall_all@50": 0.9,
+          "recall_any@1": 0.4666666666666667,
+          "recall_any@10": 0.8,
+          "recall_any@3": 0.7333333333333333,
+          "recall_any@30": 0.9,
+          "recall_any@5": 0.7333333333333333,
+          "recall_any@50": 0.9
+        },
+        "questions": 30,
+        "retrieval_latency_ms": {
+          "p50": 43.841,
+          "p95": 82.984
+        }
+      },
+      "single-session-user": {
+        "metrics": {
+          "ndcg_any@1": 0.984375,
+          "ndcg_any@10": 0.9921875,
+          "ndcg_any@3": 0.984375,
+          "ndcg_any@30": 0.9921875,
+          "ndcg_any@5": 0.9921875,
+          "ndcg_any@50": 0.9921875,
+          "recall_all@1": 0.984375,
+          "recall_all@10": 1.0,
+          "recall_all@3": 0.984375,
+          "recall_all@30": 1.0,
+          "recall_all@5": 1.0,
+          "recall_all@50": 1.0,
+          "recall_any@1": 0.984375,
+          "recall_any@10": 1.0,
+          "recall_any@3": 0.984375,
+          "recall_any@30": 1.0,
+          "recall_any@5": 1.0,
+          "recall_any@50": 1.0
+        },
+        "questions": 64,
+        "retrieval_latency_ms": {
+          "p50": 19.5095,
+          "p95": 50.122
+        }
+      },
+      "temporal-reasoning": {
+        "metrics": {
+          "ndcg_any@1": 0.7795275590551181,
+          "ndcg_any@10": 0.7958092605649936,
+          "ndcg_any@3": 0.7973362186238269,
+          "ndcg_any@30": 0.7965269867360434,
+          "ndcg_any@5": 0.7934516720610284,
+          "ndcg_any@50": 0.7965269867360434,
+          "recall_all@1": 0.10236220472440945,
+          "recall_all@10": 0.7401574803149606,
+          "recall_all@3": 0.7165354330708661,
+          "recall_all@30": 0.7401574803149606,
+          "recall_all@5": 0.7244094488188977,
+          "recall_all@50": 0.7401574803149606,
+          "recall_any@1": 0.7795275590551181,
+          "recall_any@10": 0.889763779527559,
+          "recall_any@3": 0.8818897637795275,
+          "recall_any@30": 0.889763779527559,
+          "recall_any@5": 0.8818897637795275,
+          "recall_any@50": 0.889763779527559
+        },
+        "questions": 127,
+        "retrieval_latency_ms": {
+          "p50": 26.431,
+          "p95": 55.611
+        }
+      }
+    },
+    "retrieval_latency_ms": {
+      "p50": 28.958,
+      "p95": 65.068
+    },
+    "rows_sha256": "ce603b497758ed897085b9ef18188d13931a747847a8c31f945d12048a1d9e18",
+    "summary_sha256": "24e390bce6d9355a8665dbcafb048b0afed904dd89c8655c120f8870809dacd0"
+  },
+  "ota_source": {
+    "commit": "a6d6481e9e2a4a1289c35aced4ea90b10f3fd2f6",
+    "tree": "00bc4b0982b7bc438a42f9508418577c0a26e301",
+    "version": "0.1.83.dev0"
+  },
+  "stable_release_unchanged": "v0.1.82",
+  "status": "measured_retrieval_baseline_not_end_to_end_qa",
+  "upstream_protocol": {
+    "commit": "9e0b455f4ef0e2ab8f2e582289761153549043fc",
+    "granularity": "session",
+    "indexed_text": "concatenated user turns",
+    "k": [
+      1,
+      3,
+      5,
+      10,
+      30,
+      50
+    ],
+    "metric_names": [
+      "recall_any@k",
+      "recall_all@k",
+      "ndcg_any@k"
+    ],
+    "repository": "xiaowu0162/LongMemEval"
+  },
+  "version": "m17-longmemeval-retrieval-receipt-v1"
+}

@@ -1,0 +1,340 @@
+{
+  "accepted_candidate": "strict_one_slot",
+  "cohort": {
+    "control_recall_all_failures": 35,
+    "control_recall_all_successes": 92,
+    "scored_questions": 127,
+    "strict_partial_failures": 19,
+    "strict_recall_all_failures": 34,
+    "strict_recall_all_successes": 93,
+    "strict_total_misses": 15
+  },
+  "question_type": "temporal-reasoning",
+  "recovered_question_ids": [
+    "0bb5a684"
+  ],
+  "regressed_question_ids": [],
+  "source_rows_jsonl": "m17_complement_backfill_candidate_rows_v1.jsonl",
+  "source_rows_sha256": "63935e7d373e0d1c8a4181b81cf8a6a6629510cb2d85243e46ea5783365e3361",
+  "strict_failure_cases": [
+    {
+      "answer_session_ids": [
+        "answer_4bfcc250_1",
+        "answer_4bfcc250_2",
+        "answer_4bfcc250_3",
+        "answer_4bfcc250_4"
+      ],
+      "failure_class": "partial",
+      "question": "How many months have passed since I participated in two charity events in a row, on consecutive days?",
+      "question_id": "b46e15ed"
+    },
+    {
+      "answer_session_ids": [
+        "answer_f4ea84fb_1",
+        "answer_f4ea84fb_2",
+        "answer_f4ea84fb_3"
+      ],
+      "failure_class": "partial",
+      "question": "How many months have passed since I last visited a museum with a friend?",
+      "question_id": "0bc8ad92"
+    },
+    {
+      "answer_session_ids": [
+        "answer_5d8c99d3_1",
+        "answer_5d8c99d3_2",
+        "answer_5d8c99d3_3"
+      ],
+      "failure_class": "total_miss",
+      "question": "What is the order of the three trips I took in the past three months, from earliest to latest?",
+      "question_id": "gpt4_7f6b06db"
+    },
+    {
+      "answer_session_ids": [
+        "answer_e9ad5914_1",
+        "answer_e9ad5914_2",
+        "answer_e9ad5914_3",
+        "answer_e9ad5914_4",
+        "answer_e9ad5914_5",
+        "answer_e9ad5914_6"
+      ],
+      "failure_class": "partial",
+      "question": "How many weeks in total do I spent on reading 'The Nightingale' and listening to 'Sapiens: A Brief History of Humankind' and 'The Power'?",
+      "question_id": "gpt4_a1b77f9c"
+    },
+    {
+      "answer_session_ids": [
+        "answer_7093d898_1",
+        "answer_7093d898_2",
+        "answer_7093d898_3",
+        "answer_7093d898_4",
+        "answer_7093d898_5",
+        "answer_7093d898_6"
+      ],
+      "failure_class": "partial",
+      "question": "What is the order of the six museums I visited from earliest to latest?",
+      "question_id": "gpt4_7abb270c"
+    },
+    {
+      "answer_session_ids": [
+        "answer_8c64ce25_1",
+        "answer_8c64ce25_2",
+        "answer_8c64ce25_3"
+      ],
+      "failure_class": "total_miss",
+      "question": "What is the order of the three sports events I participated in during the past month, from earliest to latest?",
+      "question_id": "gpt4_e061b84f"
+    },
+    {
+      "answer_session_ids": [
+        "answer_f999b05b_1",
+        "answer_f999b05b_2",
+        "answer_f999b05b_3",
+        "answer_f999b05b_4",
+        "answer_f999b05b_5"
+      ],
+      "failure_class": "partial",
+      "question": "What is the order of the concerts and musical events I attended in the past two months, starting from the earliest?",
+      "question_id": "gpt4_d6585ce8"
+    },
+    {
+      "answer_session_ids": [
+        "answer_d8a1af6b_1",
+        "answer_d8a1af6b_2",
+        "answer_d8a1af6b_3",
+        "answer_d8a1af6b_4",
+        "answer_d8a1af6b_5"
+      ],
+      "failure_class": "partial",
+      "question": "What is the order of airlines I flew with from earliest to latest before today?",
+      "question_id": "gpt4_f420262c"
+    },
+    {
+      "answer_session_ids": [
+        "answer_0d4d0347_1",
+        "answer_0d4d0347_2"
+      ],
+      "failure_class": "partial",
+      "question": "How many days ago did I launch my website when I signed a contract with my first client?",
+      "question_id": "eac54adc"
+    },
+    {
+      "answer_session_ids": [
+        "answer_9793daa3_1",
+        "answer_9793daa3_2"
+      ],
+      "failure_class": "partial",
+      "question": "Which event happened first, my participation in the #PlankChallenge or my post about vegan chili recipe?",
+      "question_id": "gpt4_68e94287"
+    },
+    {
+      "answer_session_ids": [
+        "answer_cf021b36_1",
+        "answer_cf021b36_2",
+        "answer_cf021b36_3"
+      ],
+      "failure_class": "partial",
+      "question": "Who graduated first, second and third among Emma, Rachel and Alex?",
+      "question_id": "gpt4_7ca326fa"
+    },
+    {
+      "answer_session_ids": [
+        "answer_c9d35c00_1",
+        "answer_c9d35c00_2"
+      ],
+      "failure_class": "partial",
+      "question": "Which book did I finish a week ago?",
+      "question_id": "2ebe6c92"
+    },
+    {
+      "answer_session_ids": [
+        "answer_8c64ce26_3"
+      ],
+      "failure_class": "total_miss",
+      "question": "I mentioned participating in a sports event two weeks ago. What was the event?",
+      "question_id": "gpt4_e061b84g"
+    },
+    {
+      "answer_session_ids": [
+        "answer_0b4a8adc_1"
+      ],
+      "failure_class": "total_miss",
+      "question": "I received a piece of jewelry last Saturday from whom?",
+      "question_id": "71017277"
+    },
+    {
+      "answer_session_ids": [
+        "answer_16bd5ea6_2"
+      ],
+      "failure_class": "total_miss",
+      "question": "What gardening-related activity did I do two weeks ago?",
+      "question_id": "gpt4_1e4a8aec"
+    },
+    {
+      "answer_session_ids": [
+        "answer_d8a1af6c_4",
+        "answer_d8a1af6c_5"
+      ],
+      "failure_class": "partial",
+      "question": "What was the airline that I flied with on Valentine's day?",
+      "question_id": "gpt4_f420262d"
+    },
+    {
+      "answer_session_ids": [
+        "answer_d00ba6d1_2"
+      ],
+      "failure_class": "total_miss",
+      "question": "I mentioned that I participated in an art-related event two weeks ago. Where was that event held at?",
+      "question_id": "gpt4_59149c78"
+    },
+    {
+      "answer_session_ids": [
+        "answer_e28c1f0e_2"
+      ],
+      "failure_class": "total_miss",
+      "question": "Which bike did I fixed or serviced the past weekend?",
+      "question_id": "gpt4_e414231f"
+    },
+    {
+      "answer_session_ids": [
+        "answer_add9b013_1"
+      ],
+      "failure_class": "total_miss",
+      "question": "What was the the life event of one of my relatives that I participated in a week ago?",
+      "question_id": "gpt4_4929293b"
+    },
+    {
+      "answer_session_ids": [
+        "answer_dba89488_1"
+      ],
+      "failure_class": "total_miss",
+      "question": "I mentioned cooking something for my friend a couple of days ago. What was it?",
+      "question_id": "9a707b82"
+    },
+    {
+      "answer_session_ids": [
+        "answer_0d4d0348_2"
+      ],
+      "failure_class": "total_miss",
+      "question": "What was the significant buisiness milestone I mentioned four weeks ago?",
+      "question_id": "eac54add"
+    },
+    {
+      "answer_session_ids": [
+        "answer_f4ea84fc_2"
+      ],
+      "failure_class": "total_miss",
+      "question": "I mentioned visiting a museum two months ago. Did I visit with a friend or not?",
+      "question_id": "0bc8ad93"
+    },
+    {
+      "answer_session_ids": [
+        "answer_88841f27_2"
+      ],
+      "failure_class": "total_miss",
+      "question": "I mentioned an investment for a competition four weeks ago? What did I buy?",
+      "question_id": "6e984302"
+    },
+    {
+      "answer_session_ids": [
+        "answer_56521e66_1"
+      ],
+      "failure_class": "total_miss",
+      "question": "What kitchen appliance did I buy 10 days ago?",
+      "question_id": "gpt4_8279ba03"
+    },
+    {
+      "answer_session_ids": [
+        "answer_9793daa4_2"
+      ],
+      "failure_class": "total_miss",
+      "question": "What was the social media activity I participated 5 days ago?",
+      "question_id": "gpt4_68e94288"
+    },
+    {
+      "answer_session_ids": [
+        "answer_099c1b6c_1"
+      ],
+      "failure_class": "total_miss",
+      "question": "Which pair of shoes did I clean last month?",
+      "question_id": "gpt4_5dcc0aab"
+    },
+    {
+      "answer_session_ids": [
+        "answer_c4e5d969_1",
+        "answer_c4e5d969_2"
+      ],
+      "failure_class": "partial",
+      "question": "Which event happened first, the purchase of the coffee maker or the malfunction of the stand mixer?",
+      "question_id": "gpt4_0b2f1d21"
+    },
+    {
+      "answer_session_ids": [
+        "answer_4ffa04a2_1",
+        "answer_4ffa04a2_2",
+        "answer_4ffa04a2_3",
+        "answer_4ffa04a2_4",
+        "answer_4ffa04a2_5",
+        "answer_4ffa04a2_6"
+      ],
+      "failure_class": "partial",
+      "question": "How many charity events did I participate in before the 'Run for the Cure' event?",
+      "question_id": "a3838d2b"
+    },
+    {
+      "answer_session_ids": [
+        "answer_5e3bb940_2",
+        "answer_5e3bb940_3"
+      ],
+      "failure_class": "partial",
+      "question": "How long did I take to finish 'The Seven Husbands of Evelyn Hugo' and 'The Nightingale' combined?",
+      "question_id": "b9cfe692"
+    },
+    {
+      "answer_session_ids": [
+        "answer_9af4e346_1",
+        "answer_9af4e346_2"
+      ],
+      "failure_class": "partial",
+      "question": "What time do I wake up on Tuesdays and Thursdays?",
+      "question_id": "gpt4_2c50253f"
+    },
+    {
+      "answer_session_ids": [
+        "answer_8464304d_1",
+        "answer_8464304d_2"
+      ],
+      "failure_class": "partial",
+      "question": "Which trip did the narrator take first, the solo trip to Europe or the family road trip across the American Southwest?",
+      "question_id": "gpt4_d31cdae3"
+    },
+    {
+      "answer_session_ids": [
+        "answer_7a36e820_1",
+        "answer_7a36e820_2",
+        "answer_7a36e820_3"
+      ],
+      "failure_class": "partial",
+      "question": "Which streaming service did I start using most recently?",
+      "question_id": "gpt4_2f56ae70"
+    },
+    {
+      "answer_session_ids": [
+        "answer_53582e7e_1",
+        "answer_53582e7e_2"
+      ],
+      "failure_class": "partial",
+      "question": "Which event did I participate in first, the volleyball league or the charity 5K run to raise money for a local children's hospital?",
+      "question_id": "gpt4_213fd887"
+    },
+    {
+      "answer_session_ids": [
+        "answer_d8e33f5c_1",
+        "answer_d8e33f5c_2"
+      ],
+      "failure_class": "partial",
+      "question": "Which project did I start first, the Ferrari model or the Japanese Zero fighter plane model?",
+      "question_id": "gpt4_c27434e8"
+    }
+  ],
+  "version": "m17-temporal-failure-fixture-v1"
+}

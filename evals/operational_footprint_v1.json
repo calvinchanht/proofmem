@@ -1,0 +1,88 @@
+{
+  "comparators": {
+    "graphiti_oss": {
+      "commit": "021d3a57d511f21b10adaf7fa923bd5c1fce5e9d",
+      "mandatory_direct_dependency_count": 7,
+      "optional_dependency_entry_count": 40,
+      "optional_dependency_group_count": 13,
+      "pyproject_sha256": "ebc4891414a5e2a3677b602551715a5fa307519739f7da1bd686c603b472d624",
+      "repository": "getzep/graphiti",
+      "tree": "b7f73e12b6a397465579df63c07c79dd2021cf1e",
+      "version": "0.29.3"
+    },
+    "letta_oss": {
+      "commit": "1131535716e8a31c9a437f8695e25ac98f203a24",
+      "mandatory_direct_dependency_count": 69,
+      "optional_dependency_entry_count": 49,
+      "optional_dependency_group_count": 13,
+      "pyproject_sha256": "ba86147a334a4900962b260d1912e263e011e8698377327b9f1a8fd943540c3e",
+      "repository": "letta-ai/letta",
+      "tree": "8d53781fa7c433a2071b578fcbae67b68063fa10",
+      "version": "0.16.8"
+    },
+    "mem0_oss": {
+      "commit": "c427a453a89c5a3fee73cdb2e4c4df6a651e1692",
+      "mandatory_direct_dependency_count": 8,
+      "optional_dependency_entry_count": 48,
+      "optional_dependency_group_count": 6,
+      "pyproject_sha256": "612a53df4d8f1fb2dc3131baa33905f473f04371385bb58ff06cd4672dafa7d4",
+      "repository": "mem0ai/mem0",
+      "tree": "a5c7228ce2a59c2391b4e0e22dfe7463bff8c4f9",
+      "version": "2.0.18"
+    }
+  },
+  "comparison": {
+    "comparative_small_mandatory_distribution_surface_supported": true,
+    "mandatory_direct_dependency_counts": {
+      "graphiti_oss": 7,
+      "letta_oss": 69,
+      "mem0_oss": 8,
+      "ota_memory": 0
+    },
+    "ota_has_smallest_declared_mandatory_direct_dependency_surface": true,
+    "ota_zero_vs_next_smallest_gap": 7,
+    "universal_operational_cost_edge_supported": false,
+    "universal_product_quality_edge_supported": false
+  },
+  "default_surface_caveats": {
+    "graphiti_oss": {
+      "default_cross_encoder": "OpenAIRerankerClient",
+      "default_embedder": "OpenAIEmbedder",
+      "default_graph_driver": "Neo4jDriver",
+      "default_llm_client": "OpenAIClient",
+      "graph_uri_required_without_custom_driver": true,
+      "note": "Alternative graph drivers and model clients are supported; defaults are a source-contract observation, not a deployment mandate."
+    },
+    "letta_oss": {
+      "local_storage_modes_include_sqlite": true,
+      "note": "Pinned source supports both SQLite-oriented local configuration and PostgreSQL-oriented server paths; no single external database is claimed as mandatory for all Letta use.",
+      "server_storage_path_includes_postgres": true
+    },
+    "mem0_oss": {
+      "default_embedder_provider": "openai",
+      "default_llm_provider": "openai",
+      "default_qdrant_path": "/tmp/qdrant",
+      "default_vector_store": "qdrant",
+      "default_vector_store_can_be_embedded_local": true,
+      "note": "The accepted oracle-state control disabled inference and used embedded Qdrant plus FastEmbed, so cloud/service use is not claimed as mandatory for every Mem0 path."
+    },
+    "ota_memory": {
+      "local_store": "SQLite via Python standard library",
+      "mandatory_model_or_vector_client": false,
+      "note": "Accepted supply-chain smoke exercises exact-three lifecycle, owner binding, migrations, and doctor with zero mandatory runtime package dependencies."
+    }
+  },
+  "ota": {
+    "current_pyproject_sha256": "19c195eb3dec17810e6acfd3ebc9d0877998a2869a1f0a514e3a88bbe4c3c03c",
+    "mandatory_direct_dependency_count": 0,
+    "validation_rule": "current public pyproject project.dependencies must remain empty; pyproject identity is SHA256 over UTF-8 text after CRLF/CR newline normalization; package name/license metadata are intentionally not used as comparison authority",
+    "version": "0.1.86.dev0"
+  },
+  "reverify_when": [
+    "OTA mandatory project.dependencies changes",
+    "any pinned comparator revision changes",
+    "the public comparison scope changes"
+  ],
+  "scope": "Pinned source-contract comparison of declared mandatory direct package dependencies. This is not transitive install size, service topology, total cost, latency, feature breadth, or memory quality.",
+  "version": "public-operational-footprint-v1"
+}

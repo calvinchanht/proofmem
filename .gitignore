@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.env
+.venv/
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+.provider-request-guard.json
+.provider-request-guard.json.lock
+.provider-request-guard.json.tmp
+.durable-command-runs/

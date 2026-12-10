@@ -1,0 +1,111 @@
+{
+  "adversarial_import_review": {
+    "actionable_findings_fixed": 3,
+    "actionable_findings_found": 3,
+    "actionable_findings_remaining_in_bounded_review": 0,
+    "backup_findings": [
+      {
+        "finding": "same_source_destination",
+        "fixed_by": "reject source/output aliases before opening destination",
+        "pre_hardening": "SQLite backup hung until bounded 30-second caller timeout"
+      },
+      {
+        "finding": "missing_source",
+        "fixed_by": "require source.is_file() before backup",
+        "pre_hardening": "sqlite3.connect created an empty source and 4096-byte output then returned status=ok"
+      }
+    ],
+    "bandit_detected_finding": false,
+    "current_hardening": "import identifiers are schema-allowlisted before SQL construction; backup requires an existing regular-file source and rejects source/output aliases via resolved-path plus samefile checks before SQLite destination open",
+    "pre_hardening_effect_observed": "three bounded findings: crafted imported column key changed SAFE to INJECTED; backup to the source path hung until the 30-second caller timeout; backup of a missing source created a new empty 4096-byte source/output and reported success",
+    "public_regression": "malicious SQL-bearing import column fails closed with zero restored rows; missing-source backup raises FileNotFoundError without creating source/output; same-path and hard-link source aliases raise ValueError while source doctor remains GREEN"
+  },
+  "claims": {
+    "dependency_static_security_snapshot_ready": true,
+    "export_ready": false,
+    "security_complete_claim": false,
+    "zero_vulnerabilities_claim": false
+  },
+  "dependency_audit_snapshot": {
+    "current_resolution_snapshot_clean": true,
+    "first_clean_floors": {
+      "requests": "2.33.0",
+      "setuptools": "83.0.0"
+    },
+    "future_release_requires_fresh_audit": true,
+    "prior_build_floor": {
+      "advisory_ids": [
+        "PYSEC-2025-49",
+        "PYSEC-2026-3447"
+      ],
+      "package": "setuptools",
+      "version": "77.0.1"
+    },
+    "prior_optional_floor": {
+      "advisory_ids": [
+        "PYSEC-2026-1872",
+        "PYSEC-2026-1873",
+        "PYSEC-2026-2275"
+      ],
+      "package": "requests",
+      "version": "2.31.0"
+    },
+    "proposed_floor_snapshot_clean": true,
+    "snapshot_date": "2026-08-25",
+    "tool": "pip-audit",
+    "version": "2.10.1"
+  },
+  "reverify_when": [
+    "pyproject dependency floors or mandatory project.dependencies change",
+    "any memory_api Python source changes",
+    "the import/restore or backup contract changes",
+    "a new public release candidate is prepared",
+    "scanner or advisory data is refreshed"
+  ],
+  "scope": "Public-neutral source-current dependency floors plus import/backup hardening bound to a dated scanner/advisory snapshot; not a perpetual vulnerability claim or release certification.",
+  "snapshot_date": "2026-08-28",
+  "source_current": {
+    "admin_normalized_sha256": "d23f2a924cc623c2258afb3082f8812937dce513e7cfdfcdd0ab03154297039e",
+    "build_floor": "setuptools>=83.0.0",
+    "clean_export_python_exclusions": [
+      "memory_api/host_orchestration.py"
+    ],
+    "mandatory_runtime_dependency_count": 0,
+    "memory_api_normalized_source_set_sha256": "7cd8f37247557db669df2cc7198d69a816edca7b154d09e49b36b5bbd3701ee4",
+    "memory_api_python_file_count": 49,
+    "optional_browser_floors": [
+      "requests>=2.33.0,<3",
+      "websocket-client>=1.8,<2"
+    ],
+    "pyproject_normalized_sha256": "19c195eb3dec17810e6acfd3ebc9d0877998a2869a1f0a514e3a88bbe4c3c03c"
+  },
+  "static_analysis_snapshot": {
+    "all_findings_retained_for_review": true,
+    "bandit_detected_actionable_import_injection": false,
+    "classification_counts": {
+      "finite_schema_selection": 2,
+      "fixed_schema_fragment": 5,
+      "fixed_table_or_column_mapping": 11,
+      "parameterized_clause_shape": 5
+    },
+    "confidence_counts": {
+      "HIGH": 0,
+      "LOW": 13,
+      "MEDIUM": 10
+    },
+    "future_source_or_scanner_change_requires_fresh_scan": true,
+    "nosec_count": 0,
+    "result_count": 23,
+    "scanner_zero_findings_claim": false,
+    "severity_counts": {
+      "MEDIUM": 23
+    },
+    "snapshot_date": "2026-08-28",
+    "test_ids": [
+      "B608"
+    ],
+    "tool": "bandit",
+    "version": "1.9.4"
+  },
+  "version": "public-dependency-security-posture-v1"
+}

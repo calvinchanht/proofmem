@@ -1,0 +1,170 @@
+{
+  "contract_version": "migration-ledger-v2",
+  "status": "frozen-before-implementation",
+  "baseline": {
+    "active_release": "v0.1.76",
+    "behavior_source_commit": "9c483dc9a3a9dfca6a7154934bbc4d41483bf25c",
+    "canonical_store": "SQLite",
+    "existing_migration_ids": [
+      "0001_initial",
+      "0002_memory_links",
+      "0003_procedures",
+      "0004_lifecycle_replay",
+      "0005_lifecycle_project_replay",
+      "0006_scoped_projection_provenance"
+    ],
+    "existing_ledger_columns": [
+      "id",
+      "applied_at"
+    ]
+  },
+  "measured_failure": {
+    "report_version": "migration-atomicity-characterization-v1",
+    "runner": "memory_api.db.apply_migration",
+    "current_sequence": [
+      "sqlite3.Connection.executescript",
+      "separate schema_migrations insert",
+      "outer session commit"
+    ],
+    "required_cases": [
+      "syntax_error_before_first_statement",
+      "syntax_error_after_first_statement",
+      "interruption_after_script_before_ledger",
+      "interruption_after_ledger_before_outer_commit",
+      "normal_success",
+      "changed_sql_same_id"
+    ],
+    "required_findings": [
+      "partial DDL can persist without a ledger row",
+      "complete DDL can persist without a ledger row",
+      "a rolled-back ledger row can coexist with committed DDL",
+      "modified SQL under an applied ID is not detected"
+    ]
+  },
+  "migration_identity": {
+    "file_pattern": "NNNN_slug.sql",
+    "ordering": "strict ascending four-digit numeric prefix",
+    "id_source": "file stem",
+    "id_immutable_after_publication": true,
+    "digest_algorithm": "sha256",
+    "digest_input": "exact migration file bytes",
+    "digest_encoding": "lowercase hexadecimal",
+    "digest_length": 64
+  },
+  "ledger_schema": {
+    "table": "schema_migrations",
+    "columns": [
+      {
+        "name": "id",
+        "type": "TEXT",
+        "constraints": [
+          "PRIMARY KEY"
+        ]
+      },
+      {
+        "name": "sql_sha256",
+        "type": "TEXT",
+        "constraints": [
+          "NOT NULL",
+          "64 lowercase hexadecimal characters"
+        ]
+      },
+      {
+        "name": "applied_at",
+        "type": "TEXT",
+        "constraints": [
+          "NOT NULL",
+          "DEFAULT CURRENT_TIMESTAMP"
+        ]
+      }
+    ],
+    "one_row_per_migration_id": true,
+    "checksum_required_for_every_row": true
+  },
+  "atomicity": {
+    "unit": "one migration file and its matching ledger row",
+    "transaction_owner": "migration runner",
+    "begin_mode": "IMMEDIATE",
+    "ledger_insert_before_commit": true,
+    "success_outcome": "all migration effects and exactly one matching ledger row commit together",
+    "failure_outcome": "no migration schema or data effects and no ledger row",
+    "migration_files_must_not_control_transactions": true,
+    "forbidden_transaction_tokens": [
+      "BEGIN",
+      "COMMIT",
+      "ROLLBACK",
+      "SAVEPOINT",
+      "RELEASE"
+    ],
+    "retry_after_failure": "safe from the unchanged pre-migration state"
+  },
+  "doctor": {
+    "must_fail_closed_on": [
+      "missing sql_sha256 value",
+      "invalid sql_sha256 format",
+      "applied checksum mismatch",
+      "unknown applied migration id",
+      "applied migration id without a shipped SQL file",
+      "non-prefix or gapped applied migration sequence"
+    ],
+    "must_report": [
+      "ledger version",
+      "applied migration ids",
+      "expected checksums",
+      "stored checksums",
+      "mismatched migration ids",
+      "missing migration files",
+      "unknown ledger rows"
+    ],
+    "healthy_result_requires_no_checksum_drift": true
+  },
+  "legacy_upgrade": {
+    "supported_source_columns": [
+      "id",
+      "applied_at"
+    ],
+    "backup_required_before_change": true,
+    "disposable_copy_validation_required_before_live_copy": true,
+    "preconditions": [
+      "PRAGMA integrity_check returns ok",
+      "all legacy IDs are known",
+      "legacy IDs form an exact prefix of shipped migrations",
+      "every applied migration file is present",
+      "current doctor has no unrelated integrity failure"
+    ],
+    "checksum_backfill_source": "trusted active-release migration file bytes",
+    "unknown_or_non_prefix_policy": "fail_closed",
+    "post_upgrade_requirement": "ledger-v2 doctor passes before cutover"
+  },
+  "compatibility": {
+    "no_existing_migration_id_changes": true,
+    "no_existing_migration_sql_changes": true,
+    "no_lifecycle_operation_changes": true,
+    "no_retrieval_rule_changes": true,
+    "no_ranking_or_budget_changes": true,
+    "sqlite_remains_runtime_truth": true,
+    "export_import_and_backup_must_preserve_checksums": true
+  },
+  "rollback": {
+    "restore_pair": [
+      "matching runtime database backup",
+      "matching release pointer"
+    ],
+    "restore_together": true,
+    "forward_schema_write_compatibility_must_not_be_assumed": true
+  },
+  "required_validation": [
+    "characterization report reproduces every measured failure",
+    "contract validator rejects weakened atomicity",
+    "contract validator rejects optional checksums",
+    "contract validator rejects doctor mismatch tolerance",
+    "future implementation test injects failure before each SQL statement",
+    "future implementation test injects failure after each SQL statement",
+    "future implementation test injects failure before ledger insert",
+    "future implementation test injects failure after ledger insert before commit",
+    "future implementation test proves checksum mismatch detection",
+    "future implementation test proves legacy disposable-copy upgrade",
+    "future implementation test proves live-copy compatibility",
+    "release and paired rollback checks pass"
+  ]
+}

@@ -1,0 +1,59 @@
+name: Feature request
+description: Propose a measured product improvement or public-contract change
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for product improvements and design proposals. For suspected security vulnerabilities, follow SECURITY.md instead of opening a public issue. Do not include credentials, private conversations, production database contents, backups, or other non-public data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe the user or integration problem before proposing an abstraction or implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or measured need
+      description: Explain what observation, benchmark, failure mode, or repeated workflow justifies the change. Say when evidence is not yet available.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the smallest public behavior or interface change that would address the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: unchanged
+    attributes:
+      label: What should remain unchanged?
+      description: Call out trust-boundary, compatibility, lifecycle, persistence, dependency, or operational behavior that should stay stable.
+    validations:
+      required: true
+  - type: textarea
+    id: implications
+    attributes:
+      label: Compatibility, privacy, security, and migration implications
+      description: Cover relevant ownership/store routing, explicit writes, stale-state handling, migration bytes, dependencies, data handling, or public compatibility. Use "none known" when genuinely not applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Note simpler approaches, existing APIs, or local integration options that could solve the same problem.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: I am proposing the smallest useful change rather than unrelated cleanup or a broad runtime expansion.
+          required: true
+        - label: I removed credentials, private conversations, production databases/backups, and other non-public data from this proposal.
+          required: true
+        - label: This proposal is not a security vulnerability that should use the private reporting path in SECURITY.md.
+          required: true

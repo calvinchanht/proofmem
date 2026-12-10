@@ -1,0 +1,76 @@
+{
+  "aggregate": {
+    "abstention_questions": 30,
+    "by_type": {
+      "knowledge-update": {
+        "changed": 9,
+        "changed_abstention": 1,
+        "n": 78
+      },
+      "multi-session": {
+        "changed": 11,
+        "changed_abstention": 0,
+        "n": 133
+      },
+      "single-session-assistant": {
+        "changed": 2,
+        "changed_abstention": 0,
+        "n": 56
+      },
+      "single-session-preference": {
+        "changed": 0,
+        "changed_abstention": 0,
+        "n": 30
+      },
+      "single-session-user": {
+        "changed": 10,
+        "changed_abstention": 0,
+        "n": 70
+      },
+      "temporal-reasoning": {
+        "changed": 61,
+        "changed_abstention": 1,
+        "n": 133
+      }
+    },
+    "candidate_prompt_bytes": 26031821,
+    "changed_abstention_questions": 2,
+    "changed_questions": 93,
+    "control_prompt_bytes": 25057185,
+    "prompt_byte_delta": 974636,
+    "prompt_byte_delta_ratio": 0.03889646821859678,
+    "questions": 500
+  },
+  "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "prompt_contract": {
+    "candidate_retriever": "temporal_recovery_v2",
+    "control_retriever": "strict_one_slot",
+    "cot": true,
+    "history_format": "json",
+    "production_runtime_changed": false,
+    "prompt_overhead_budget_ratio": 1.05,
+    "provider_calls_performed": false,
+    "reading_method": "con",
+    "retriever_shape": "flat-session/top5",
+    "temperature": 0,
+    "useronly": false
+  },
+  "rows_jsonl": "m17_temporal_v2_reader_qa_prompt_packet_rows_v1.jsonl",
+  "rows_sha256": "1edf3dbccee3de58250f938671a70cb6809f7eccaae191476d156b24c2acf746",
+  "source_identity": {
+    "base_packet_materializer_sha256": "e9174ef1a3dca071eb75a0638d5aa743db0bddf5e1eeacba79b500c5b3406359",
+    "commit": "04addffb4994231ae58324dfecec4a4e4634cc98",
+    "materializer_sha256": "ffd181a247c85bac118c0e6b7cc1e88e348992da11b3b919aa5c9583eb8ba071",
+    "temporal_v2_evaluator_sha256": "4dcd6640c455f2be9a9da12d043630e8062604a146a0488e6a99e17f7f4e5173",
+    "tree": "e449d93592645b6a121ea87d6eb445ab124bdbaf",
+    "version": "0.1.85.dev0"
+  },
+  "upstream_longmemeval": {
+    "commit": "9e0b455f4ef0e2ab8f2e582289761153549043fc",
+    "generation_sha256": "4f1eb3c69d7ad40f04065b9c0bc86f6582441018fc6ff751d162d66c95baf672",
+    "judge_sha256": "ecce9c4c79dc89d99534ac17b383a5cbb5b9f0c69ee98adaf0684742e3d95251",
+    "metrics_sha256": "e9283933a0cefb7a0ded7365e436ae3d1be5aac41853325e6155d83bf07607f0",
+    "tree": "f2b63ffd523c37a0139cccab9a936e11dbeb5820"
+  },
+  "version": "m17-temporal-v2-reader-qa-prompt-packet-v1"
+}

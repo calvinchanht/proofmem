@@ -1,0 +1,106 @@
+{
+  "benchmark": "Letta OSS REST identity, organization scope, and lifecycle-history source-contract probe",
+  "letta": {
+    "commit": "1131535716e8a31c9a437f8695e25ac98f203a24",
+    "tree": "8d53781fa7c433a2071b578fcbae67b68063fa10",
+    "version": "0.16.8"
+  },
+  "lifecycle_history": {
+    "block_delete_is_hard_delete": true,
+    "block_delete_preserves_history_tombstone": false,
+    "block_fields": [
+      "__mapper_args__",
+      "agents",
+      "current_history_entry_id",
+      "description",
+      "groups",
+      "hidden",
+      "identities",
+      "is_template",
+      "label",
+      "limit",
+      "metadata_",
+      "organization",
+      "preserve_on_migration",
+      "read_only",
+      "tags",
+      "template_name",
+      "value",
+      "version"
+    ],
+    "block_history_fields": [
+      "actor_id",
+      "actor_type",
+      "block_id",
+      "description",
+      "id",
+      "label",
+      "limit",
+      "metadata_",
+      "sequence_number",
+      "value"
+    ],
+    "checkpoint_is_explicit_service_method": true,
+    "history_comment_says_deleted_with_block": true,
+    "history_foreign_key_cascades_on_block_delete": true,
+    "history_has_typed_deactivation_status": false,
+    "history_has_typed_lifecycle_link": false,
+    "history_records_actor_type_and_id": true,
+    "history_records_block_metadata": true,
+    "normal_update_calls_checkpoint": false,
+    "production_checkpoint_call_site_count": 0,
+    "production_checkpoint_call_sites": []
+  },
+  "organization_scope": {
+    "create_assigns_actor_organization": true,
+    "delete_reads_block_with_actor": true,
+    "list_applies_organization_access_predicate": true,
+    "list_explicitly_filters_actor_organization": true,
+    "organization_access_predicate_uses_actor_organization": true,
+    "retrieve_reads_block_with_actor": true,
+    "update_reads_block_with_actor": true
+  },
+  "rest_identity": {
+    "actor_lookup_uses_requested_actor_or_default": true,
+    "all_block_routes_derive_actor_from_header": true,
+    "block_routes_derive_actor_from_header": {
+      "create_block": true,
+      "delete_block": true,
+      "list_blocks": true,
+      "modify_block": true,
+      "retrieve_block": true
+    },
+    "get_headers_parameters": [
+      "actor_id",
+      "user_agent",
+      "project_id",
+      "letta_source",
+      "sdk_version",
+      "message_async",
+      "letta_v1_agent",
+      "letta_v1_agent_message_async",
+      "modal_sandbox",
+      "openai_responses_websocket",
+      "billing_plan_type",
+      "billing_cost_source",
+      "billing_customer_id"
+    ],
+    "rest_accepts_user_id_header_as_actor_id": true,
+    "secure_mode_is_optional": true,
+    "secure_mode_source_binds_password_to_actor_id": false,
+    "secure_mode_uses_single_server_password": true,
+    "source_mentions_actor_header_definition": true
+  },
+  "sources": {
+    "letta/orm/block.py": "fbe627dd1557e8e0d5d8f2bdf30b380de98739d2f2e1ccd1aa7411100acf634a",
+    "letta/orm/block_history.py": "5cb6dd4e473d19afd6e68a25cd13d1c6bcbbc79ad2f8f1ea5b5d4c2a9071cab0",
+    "letta/orm/sqlalchemy_base.py": "ea054cc9f87436876261f5d091dc0c1ecd5c89f0670e0af8605cfffd91f8f473",
+    "letta/server/rest_api/app.py": "4948a70cd9fd194a7b9ec3ab5aca852f3e3ba87e4c1b7a052e4a4cd2373bdb0b",
+    "letta/server/rest_api/dependencies.py": "6aa6b96e86e90e3e26c36c3add897d800b9b572c77a86c723143da65437cbc8e",
+    "letta/server/rest_api/middleware/check_password.py": "02d1b5fcb6cdadbd0750f2dc57de5e67ea048d1803dee162e2588420bf2359ab",
+    "letta/server/rest_api/routers/v1/blocks.py": "a7b02e01314407c4f9f011bd929563389d1d680a1d041fe9bcbca3f0d83caf2c",
+    "letta/services/block_manager.py": "c6d7fcec90c9108cb80414285f68609cc420f22044c9bd67ebf9300bdec136b3",
+    "letta/services/user_manager.py": "5797e293e264896caa9101a9cc771789209252f4b76d0ef09dae001af7185492",
+    "pyproject.toml": "ba86147a334a4900962b260d1912e263e011e8698377327b9f1a8fd943540c3e"
+  }
+}
